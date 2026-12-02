@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invernadero Tycoon 3D · STEAM</title>
+<meta name="description" content="Juego educativo STEAM: construye, programa y administra un invernadero automatizado. Funciona sin internet.">
+<link rel="icon" href="assets/portada.svg">
+<link rel="stylesheet" href="css/juego.css">
+</head>
+<body>
+<canvas id="escena" aria-label="Invernadero en 3D. Haz clic en las macetas, el invernadero, el tanque o la caja del Arduino para ver qué puedes hacer."></canvas>
+<div class="cargando" id="cargando">Preparando el terreno…</div>
+
+<!-- ÍCONOS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-moneda" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#F5B700"/><circle cx="24" cy="24" r="13" fill="#FFD54A"/><path d="M27 18.5c-1-1-2.4-1.5-3.8-1.5-2.3 0-4 1.2-4 3 0 4.4 8.6 2.4 8.6 6.8 0 1.9-1.8 3.2-4.4 3.2-1.7 0-3.3-.6-4.4-1.8M24 14v3M24 30v3" stroke="#8A6400" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-gota" viewBox="0 0 48 48"><path d="M24 6s13 13.5 13 23a13 13 0 0 1-26 0C11 19.5 24 6 24 6z" fill="#2D9CDB"/><path d="M18 29a6 6 0 0 0 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></symbol>
+  <symbol id="i-termo" viewBox="0 0 48 48"><path d="M28 29.5V10a4 4 0 0 0-8 0v19.5a8 8 0 1 0 8 0z" fill="#FDE1DB" stroke="#E5533B" stroke-width="3"/><circle cx="24" cy="35" r="5" fill="#E5533B"/><path d="M24 34V18" stroke="#E5533B" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-canasta" viewBox="0 0 48 48"><path d="M8 20h32l-4 20H12z" fill="#C88A4E"/><path d="M8 20h32" stroke="#8C5A2B" stroke-width="3" stroke-linecap="round"/><path d="M15 20l6-11M33 20l-6-11" stroke="#8C5A2B" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="17" r="5" fill="#E5432F"/><circle cx="29" cy="16" r="5" fill="#E5432F"/></symbol>
+  <symbol id="i-martillo" viewBox="0 0 48 48"><rect x="21" y="18" width="6" height="24" rx="3" fill="#C88A4E" transform="rotate(35 24 30)"/><path d="M12 12l14-6 8 8-6 4z" fill="#7C8A96"/><path d="M26 6l8 8" stroke="#55606A" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 48 48"><path d="M8 10h14a4 4 0 0 1 4 4v26a3 3 0 0 0-3-3H8z" fill="#2FA84F"/><path d="M40 10H26a4 4 0 0 0-4 4v26a3 3 0 0 1 3-3h15z" fill="#5CC46A"/><path d="M12 17h7M12 23h7M29 17h7M29 23h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-bitacora" viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4" fill="#F4E5D6" stroke="#A0673B" stroke-width="3"/><path d="M16 16h16M16 23h16M16 30h10" stroke="#A0673B" stroke-width="3" stroke-linecap="round"/><path d="M30 34l3 3 6-7" stroke="#2FA84F" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-regadera" viewBox="0 0 48 48"><path d="M12 18h20v18a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#2D9CDB"/><path d="M32 22l10-8 2 3-10 9z" fill="#2D9CDB"/><path d="M14 18a8 8 0 0 1 16 0" stroke="#1C6E9E" stroke-width="3" fill="none"/><circle cx="44" cy="22" r="1.6" fill="#7CC8F2"/><circle cx="41" cy="26" r="1.6" fill="#7CC8F2"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" fill="#DCEFFB" stroke="#2D5C88" stroke-width="4"/><path d="M30 30l11 11" stroke="#2D5C88" stroke-width="6" stroke-linecap="round"/><circle cx="18" cy="21" r="2.5" fill="#7C5CD6"/><circle cx="24" cy="18" r="2" fill="#7C5CD6"/></symbol>
+  <symbol id="i-composta" viewBox="0 0 48 48"><path d="M8 22h32l-3 20H11z" fill="#7A4A26"/><path d="M8 22c3-6 8-4 10-8 3 5 7 1 10 6 3-4 8-3 12 2z" fill="#4E9A3F"/><circle cx="18" cy="31" r="2" fill="#C88A4E"/><circle cx="29" cy="34" r="2" fill="#C88A4E"/></symbol>
+  <symbol id="i-ferti" viewBox="0 0 48 48"><path d="M12 14h24l-2 28H14z" fill="#6DBE5B"/><path d="M12 14l4-6h16l4 6z" fill="#4E9A3F"/><text x="24" y="34" font-family="Arial" font-weight="bold" font-size="10" fill="#fff" text-anchor="middle">NPK</text></symbol>
+  <symbol id="i-ph" viewBox="0 0 48 48"><rect x="16" y="6" width="16" height="36" rx="3" fill="#fff" stroke="#7C5CD6" stroke-width="3"/><rect x="18" y="9" width="12" height="7" fill="#E5533B"/><rect x="18" y="17" width="12" height="7" fill="#F5B700"/><rect x="18" y="25" width="12" height="7" fill="#2FA84F"/><rect x="18" y="33" width="12" height="6" fill="#2D9CDB"/></symbol>
+  <symbol id="i-spray" viewBox="0 0 48 48"><rect x="14" y="18" width="16" height="24" rx="4" fill="#7C5CD6"/><path d="M18 18v-6h8v6" fill="#5B3FB0"/><path d="M26 13h8l2 3h-10" fill="#5B3FB0"/><circle cx="40" cy="12" r="1.6" fill="#B9A6F0"/><circle cx="43" cy="16" r="1.6" fill="#B9A6F0"/></symbol>
+  <symbol id="i-mariquita" viewBox="0 0 48 48"><ellipse cx="24" cy="27" rx="13" ry="14" fill="#E5432F"/><path d="M24 13v28" stroke="#222" stroke-width="2.4"/><circle cx="24" cy="12" r="6" fill="#222"/><circle cx="18" cy="23" r="3" fill="#222"/><circle cx="30" cy="23" r="3" fill="#222"/><circle cx="18" cy="33" r="2.6" fill="#222"/><circle cx="30" cy="33" r="2.6" fill="#222"/></symbol>
+  <symbol id="i-tijera" viewBox="0 0 48 48"><circle cx="13" cy="35" r="6" fill="none" stroke="#2FA84F" stroke-width="4"/><circle cx="35" cy="35" r="6" fill="none" stroke="#2FA84F" stroke-width="4"/><path d="M17 31L36 8M31 31L12 8" stroke="#55606A" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-trampa" viewBox="0 0 48 48"><path d="M24 4v8" stroke="#55606A" stroke-width="2"/><rect x="12" y="12" width="24" height="30" rx="2" fill="#FFD400"/><circle cx="19" cy="22" r="1.6" fill="#333"/><circle cx="27" cy="30" r="1.6" fill="#333"/><circle cx="22" cy="35" r="1.6" fill="#333"/><circle cx="30" cy="20" r="1.6" fill="#333"/></symbol>
+  <symbol id="i-basura" viewBox="0 0 48 48"><path d="M12 14h24l-2 28H14z" fill="#B0BCC4"/><path d="M9 14h30M19 14V9h10v5" stroke="#55606A" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-ventana" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="3" fill="#DCEFFB" stroke="#55606A" stroke-width="3"/><path d="M8 20h32" stroke="#55606A" stroke-width="3"/><path d="M14 30l7-6 6 4 8-8" stroke="#2D9CDB" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-lucarna" viewBox="0 0 48 48"><path d="M4 30L24 14l20 16" fill="none" stroke="#55606A" stroke-width="3"/><path d="M24 14l10-6" stroke="#2FA84F" stroke-width="4" stroke-linecap="round"/><path d="M20 10c2-3 2-5 0-7M27 9c2-3 2-5 0-7" stroke="#F08A3A" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-sombra" viewBox="0 0 48 48"><circle cx="34" cy="12" r="6" fill="#F5B700"/><path d="M6 28L24 14l18 14" fill="#2E6B3A" opacity=".8"/><path d="M10 25l28 0M14 22h20" stroke="#1B4A26" stroke-width="1.5"/></symbol>
+  <symbol id="i-manta" viewBox="0 0 48 48"><path d="M6 38a18 18 0 0 1 36 0z" fill="#F4F7FA" stroke="#9FB2C0" stroke-width="2.4"/><path d="M34 8l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#5B8FD9"/></symbol>
+  <symbol id="i-llave" viewBox="0 0 48 48"><path d="M30 6a10 10 0 0 0-9 14L7 34l7 7 14-14a10 10 0 0 0 14-9l-6 4-6-2-2-6z" fill="#7C8A96"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="4" fill="#00808A"/><rect x="18" y="18" width="12" height="12" rx="2" fill="#1E2A22"/><path d="M18 6v6M30 6v6M18 36v6M30 36v6M6 18h6M6 30h6M36 18h6M36 30h6" stroke="#B0BCC4" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-losa" viewBox="0 0 48 48"><path d="M6 30l18-9 18 9-18 9z" fill="#B5B2AA"/><path d="M6 30v4l18 9v-4zM42 30v4l-18 9v-4z" fill="#8F8C83"/></symbol>
+  <symbol id="i-madera" viewBox="0 0 48 48"><path d="M8 42V20L24 8l16 12v22" fill="none" stroke="#A0673B" stroke-width="5" stroke-linejoin="round"/><path d="M8 20h32" stroke="#A0673B" stroke-width="4"/></symbol>
+  <symbol id="i-cubierta" viewBox="0 0 48 48"><path d="M6 42V20L24 8l18 12v22z" fill="#E8F4F8" opacity=".95"/><path d="M6 42V20L24 8l18 12v22z" fill="none" stroke="#8C99A4" stroke-width="3" stroke-linejoin="round"/><path d="M12 34l10-10M18 38l14-14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-tanque" viewBox="0 0 48 48"><rect x="12" y="8" width="24" height="34" rx="5" fill="#1F5FB0"/><path d="M12 18h24M12 30h24" stroke="#174A8A" stroke-width="2"/></symbol>
+  <symbol id="i-lluvia" viewBox="0 0 48 48"><path d="M14 26a8 8 0 0 1 2-16 11 11 0 0 1 20 3 7 7 0 0 1-1 13z" fill="#9FB2C0"/><path d="M16 32l-2 6M24 32l-2 6M32 32l-2 6" stroke="#2D9CDB" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-puerta" viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="34" rx="2" fill="#E8F4F8" stroke="#55606A" stroke-width="3"/><rect x="16" y="14" width="16" height="28" fill="#fff" stroke="#55606A" stroke-width="2"/><circle cx="29" cy="28" r="1.6" fill="#55606A"/></symbol>
+  <symbol id="i-malla" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="3" fill="#E8F4F8" stroke="#55606A" stroke-width="2"/><path d="M8 16h32M8 24h32M8 32h32M16 8v32M24 8v32M32 8v32" stroke="#55606A" stroke-width="1.2"/><path d="M30 30l9 9" stroke="#E5533B" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-epp" viewBox="0 0 48 48"><path d="M16 14h16l6 8v20H10V22z" fill="#F4F7FA" stroke="#9FB2C0" stroke-width="2.4"/><circle cx="24" cy="10" r="6" fill="#F4F7FA" stroke="#9FB2C0" stroke-width="2.4"/><rect x="18" y="8" width="12" height="5" rx="2" fill="#2D9CDB"/><path d="M10 30h-4M38 30h4" stroke="#2FA84F" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-dron" viewBox="0 0 48 48"><rect x="17" y="20" width="14" height="9" rx="3" fill="#2D3A44"/><path d="M17 22L8 16M31 22l9-6M17 27l-9 6M31 27l9 6" stroke="#55606A" stroke-width="3" stroke-linecap="round"/><ellipse cx="8" cy="15" rx="7" ry="2" fill="#9FB2C0"/><ellipse cx="40" cy="15" rx="7" ry="2" fill="#9FB2C0"/><ellipse cx="8" cy="34" rx="7" ry="2" fill="#9FB2C0"/><ellipse cx="40" cy="34" rx="7" ry="2" fill="#9FB2C0"/></symbol>
+  <symbol id="i-expandir" viewBox="0 0 48 48"><path d="M4 40V22L14 12l10 10v18z" fill="#E8F4F8" stroke="#8C99A4" stroke-width="3" stroke-linejoin="round"/><path d="M24 40V22l10-10 10 10v18z" fill="#DCF2DE" stroke="#2FA84F" stroke-width="3" stroke-dasharray="4 3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-llanta" viewBox="0 0 48 48"><ellipse cx="24" cy="28" rx="18" ry="11" fill="#2A2A2E"/><ellipse cx="24" cy="25" rx="11" ry="6" fill="#7A4A26"/></symbol>
+  <symbol id="i-rabano" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="11" ry="11.5" fill="#C8264E"/><path d="M24 20c-1-8-8-12-13-12 0 6 5 11 13 12zM24 20c1-8 8-12 13-12 0 6-5 11-13 12z" fill="#4C9A3A"/></symbol>
+  <symbol id="i-lechuga" viewBox="0 0 48 48"><path d="M24 40c-11 0-17-6-17-14 5 2 8 0 9-5 2 5 5 6 8 6s6-1 8-6c1 5 4 7 9 5 0 8-6 14-17 14z" fill="#86C752"/><path d="M24 34c-5 0-8-3-8-8 3 1 5 0 8-5 3 5 5 6 8 5 0 5-3 8-8 8z" fill="#B7E08A"/></symbol>
+  <symbol id="i-jitomate" viewBox="0 0 48 48"><circle cx="24" cy="29" r="14" fill="#D9372A"/><path d="M24 15l-6-5 3 6-8 0 6 3 5-2 5 2 6-3-8 0 3-6z" fill="#3E8E3A"/></symbol>
+  <symbol id="i-fresa" viewBox="0 0 48 48"><path d="M24 44C12 34 10 24 14 18c4-4 16-4 20 0 4 6 2 16-10 26z" fill="#E2303C"/><path d="M14 17l5-5 5 4 5-4 5 5" fill="#3E8E3A" stroke="#3E8E3A" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="26" r="1.2" fill="#FFE27A"/><circle cx="28" cy="27" r="1.2" fill="#FFE27A"/><circle cx="24" cy="33" r="1.2" fill="#FFE27A"/></symbol>
+  <symbol id="i-semillas" viewBox="0 0 48 48"><path d="M10 10h28v30a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="#F4E5D6" stroke="#A0673B" stroke-width="3"/><path d="M10 10l4-6h20l4 6" fill="#C88A4E"/><circle cx="24" cy="25" r="7" fill="#2FA84F"/><path d="M24 25c0-5 4-8 8-8-1 5-4 8-8 8zM24 25c0-5-4-8-8-8 1 5 4 8 8 8z" fill="#86C752"/><path d="M16 36h16" stroke="#A0673B" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-bateria" viewBox="0 0 48 48"><rect x="6" y="14" width="32" height="20" rx="4" fill="none" stroke="#2D3A44" stroke-width="3.4"/><rect x="38" y="20" width="5" height="8" rx="1.5" fill="#2D3A44"/><rect x="10" y="18" width="18" height="12" rx="2" fill="#2FA84F"/><path d="M24 15l-6 10h6l-3 9 9-12h-6l3-7z" fill="#F5B700"/></symbol>
+  <symbol id="i-piedra" viewBox="0 0 48 48"><path d="M6 30c2-8 10-10 16-8s6 10 0 12-14 4-16-4z" fill="#9A968C"/><path d="M26 20c4-6 14-6 16 0s-4 10-10 9-8-4-6-9z" fill="#B5B2AA"/><path d="M24 38c3-3 9-3 11 0s-3 6-6 5-6-2-5-5z" fill="#8F8C83"/></symbol>
+  <symbol id="i-farol" viewBox="0 0 48 48"><path d="M24 20v24M18 44h12" stroke="#2D3A44" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="14" r="8" fill="#FFD27A"/><path d="M14 6h20" stroke="#2D3A44" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="14" r="12" fill="#FFD27A" opacity=".3"/></symbol>
+  <symbol id="i-banca" viewBox="0 0 48 48"><rect x="6" y="22" width="36" height="6" rx="2" fill="#A0673B"/><rect x="6" y="12" width="36" height="6" rx="2" fill="#B9844F"/><path d="M10 28v12M38 28v12M10 18v4M38 18v4" stroke="#7A4A26" stroke-width="3.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-contrato" viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="36" rx="3" fill="#FFF1C2" stroke="#8A6400" stroke-width="3"/><rect x="17" y="4" width="14" height="8" rx="2" fill="#8A6400"/><path d="M16 20h16M16 27h16M16 34h9" stroke="#8A6400" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-mejora" viewBox="0 0 48 48"><path d="M24 4l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#7C5CD6"/><path d="M24 16v14M17 23h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-solar" viewBox="0 0 48 48"><path d="M6 30l8-18h28l-8 18z" fill="#1F4F8A"/><path d="M10 21h28M18 12l-4 18M27 12l-4 18M35 12l-4 18" stroke="#9CC8F2" stroke-width="1.6"/><path d="M24 30v12M16 42h16" stroke="#7C8A96" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-aspersor" viewBox="0 0 48 48"><path d="M24 44V22" stroke="#55606A" stroke-width="4" stroke-linecap="round"/><path d="M14 22h20" stroke="#2D9CDB" stroke-width="5" stroke-linecap="round"/><path d="M10 14c-2 3-2 5 0 7M16 10c-2 3-2 6 0 9M38 14c2 3 2 5 0 7M32 10c2 3 2 6 0 9" stroke="#2D9CDB" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-led" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="8" rx="3" fill="#55606A"/><g fill="#D24BFF"><circle cx="13" cy="20" r="3"/><circle cx="24" cy="20" r="3"/><circle cx="35" cy="20" r="3"/></g><path d="M13 26l-3 10M24 26v12M35 26l3 10" stroke="#D24BFF" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></symbol>
+  <symbol id="i-helecho" viewBox="0 0 48 48"><path d="M24 44V8" stroke="#2E7D3A" stroke-width="2.6" stroke-linecap="round"/><g fill="#3E9A48"><path d="M24 12l-9-4 2 6zM24 12l9-4-2 6zM24 19l-11-4 3 7zM24 19l11-4-3 7zM24 27l-13-4 4 8zM24 27l13-4-4 8zM24 35l-12-3 4 7zM24 35l12-3-4 7z"/></g></symbol>
+  <symbol id="i-cactus" viewBox="0 0 48 48"><path d="M20 44V12a4 4 0 0 1 8 0v32z" fill="#4E8F4A"/><path d="M20 30h-6a3 3 0 0 1-3-3v-7a3 3 0 0 1 6 0v4h3zM28 25h5v-5a3 3 0 0 1 6 0v6a4 4 0 0 1-4 4h-7z" fill="#5FA458"/><circle cx="24" cy="8" r="4" fill="#E85A9C"/><path d="M14 44h20" stroke="#A0673B" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-girasol" viewBox="0 0 48 48"><path d="M24 30v16" stroke="#3E8E3A" stroke-width="3" stroke-linecap="round"/><g fill="#F5C518"><ellipse cx="24" cy="8" rx="4" ry="7"/><ellipse cx="24" cy="32" rx="4" ry="7"/><ellipse cx="12" cy="20" rx="7" ry="4"/><ellipse cx="36" cy="20" rx="7" ry="4"/><ellipse cx="15" cy="11" rx="4" ry="7" transform="rotate(-45 15 11)"/><ellipse cx="33" cy="11" rx="4" ry="7" transform="rotate(45 33 11)"/><ellipse cx="15" cy="29" rx="4" ry="7" transform="rotate(45 15 29)"/><ellipse cx="33" cy="29" rx="4" ry="7" transform="rotate(-45 33 29)"/></g><circle cx="24" cy="20" r="7" fill="#6B3E1F"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="#F5B700"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4 4M33.5 33.5l4 4M10.5 37.5l4-4M33.5 14.5l4-4" stroke="#F5B700" stroke-width="3.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-nube" viewBox="0 0 48 48"><path d="M14 36a9 9 0 0 1 1-18 12 12 0 0 1 22 4 7 7 0 0 1-1 14z" fill="#B7C3CC"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 48 48"><path d="M36 30A15 15 0 0 1 18 10a15 15 0 1 0 18 20z" fill="#5B5FA8"/></symbol>
+  <symbol id="i-calor" viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="#F08A3A"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7" stroke="#E5533B" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-helada" viewBox="0 0 48 48"><path d="M24 4v40M7 14l34 20M7 34l34-20" stroke="#5B8FD9" stroke-width="3.4" stroke-linecap="round"/><path d="M19 8l5 4 5-4M19 40l5-4 5 4" stroke="#5B8FD9" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-viento" viewBox="0 0 48 48"><path d="M6 18h24a5 5 0 1 0-5-5M6 26h32a5 5 0 1 1-5 5M6 34h16" stroke="#7C8A96" stroke-width="3.6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-flor" viewBox="0 0 48 48"><path d="M24 26v18" stroke="#2FA84F" stroke-width="3.4" stroke-linecap="round"/><path d="M24 38c-4-6-10-6-12-4 3 5 8 6 12 4z" fill="#4E9A3F"/><g fill="#F28AB2"><circle cx="24" cy="12" r="6"/><circle cx="32" cy="18" r="6"/><circle cx="29" cy="27" r="6"/><circle cx="19" cy="27" r="6"/><circle cx="16" cy="18" r="6"/></g><circle cx="24" cy="20" r="5" fill="#F5B700"/></symbol>
+  <symbol id="i-hoja" viewBox="0 0 48 48"><path d="M10 38C8 20 22 8 40 8c0 18-12 32-30 30z" fill="#D9822B"/><path d="M10 38L32 16M18 30h8M22 24h8M15 34v-8" stroke="#8C4A12" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#2FA84F"/><path d="M14 25l7 7 13-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bicho" viewBox="0 0 48 48"><ellipse cx="24" cy="27" rx="10" ry="12" fill="#7C5CD6"/><circle cx="24" cy="13" r="6" fill="#5B3FB0"/><path d="M14 22l-7-4M14 30h-8M34 22l7-4M34 30h8" stroke="#5B3FB0" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="burbujas"></div>
+<div id="ui">
+  <!-- ESTADO -->
+  <section class="tarjeta estado" aria-label="Estado">
+    <div class="fila-e"><svg class="ic" style="width:30px;height:30px"><use href="#i-moneda"/></svg><span class="dinero" id="v-dinero">$150</span>
+      <span class="nivel-xp" id="v-nivelxp" title="Nivel y experiencia: cosecha para ganar XP"><span class="insignia" id="v-nivel">1</span><span><b>Nivel</b><span class="medidor"><i id="b-xp" style="width:0;background:var(--uva)"></i></span><small id="v-xp">0 / 55 XP</small></span></span></div>
+    <div class="fila-e"><svg class="ic"><use href="#i-gota"/></svg><span class="medidor"><i id="b-agua" style="width:0;background:var(--agua)"></i></span><span class="num" id="v-agua" style="font-size:12.5px">sin tanque</span></div>
+    <div class="clima">
+      <div class="dato" id="d-tin"><div class="etq">Adentro</div><div class="v" id="v-tin">—</div><div class="s" id="v-tin-s">sin cubierta</div></div>
+      <div class="dato" id="d-hr"><div class="etq">Humedad aire</div><div class="v" id="v-hr">—</div><div class="s" id="v-hr-s"></div></div>
+    </div>
+    <div class="pronostico"><span id="ic-hoy"></span><span>Afuera <b id="v-tout">—</b></span><span style="margin-left:auto">Mañana</span><span id="ic-man"></span></div>
+  </section>
+
+  <!-- RELOJ -->
+  <section class="tarjeta reloj" aria-label="Reloj">
+    <div class="fila-e"><span class="cielo-ic" id="ic-cielo"></span><div><div class="hora" id="v-hora">07:00</div><div class="dia" id="v-dia">Día 1</div></div></div>
+    <div class="vel" role="group" aria-label="Velocidad del tiempo"><button data-vel="0" aria-pressed="false" title="Pausa (barra espaciadora)">II</button><button data-vel="1" aria-pressed="true">1×</button><button data-vel="2" aria-pressed="false">2×</button><button data-vel="4" aria-pressed="false">4×</button></div>
+    <div class="estacion-chip" id="v-estacion" title="Estación del año"></div>
+    <div class="dron-chip" id="v-dron" hidden><svg><use href="#i-dron"/></svg><div><b id="dron-estado">Dron</b><span class="medidor"><i id="dron-bat" style="width:100%;background:var(--hoja)"></i></span></div><button class="boton peq" id="b-recargar" title="Recargar la batería del dron">Recargar</button></div>
+  </section>
+
+  <!-- MISIÓN -->
+  <section class="tarjeta mision" aria-live="polite"><span class="n" id="m-num">1</span><div><b id="m-texto">Construye el cimiento</b><small id="m-ayuda">Toca «Construir».</small></div></section>
+
+  <!-- CAJÓN LATERAL -->
+  <aside class="tarjeta cajon" id="cajon" hidden>
+    <header><h2 id="cajon-titulo">Construir</h2><button class="boton peq" id="cajon-cerrar">Cerrar</button></header>
+    <div class="pestanas" id="pestanas"></div>
+    <div class="cuerpo" id="cajon-cuerpo"></div>
+  </aside>
+
+  <!-- ABAJO -->
+  <nav class="tarjeta abajo" aria-label="Menú">
+    <button class="grande" data-cajon="steam" aria-pressed="false" title="Fases STEAM, lecciones y registro"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="3" fill="#2A8A55"/><rect x="17" y="1" width="12" height="12" rx="3" fill="#2361C6"/><rect x="1" y="17" width="12" height="12" rx="3" fill="#CC6A12"/><rect x="17" y="17" width="12" height="12" rx="3" fill="#BB3283"/><circle cx="15" cy="15" r="5" fill="#6A4ECB"/></svg><span class="txt">STEAM</span></button>
+    <button class="grande" data-cajon="construir" aria-pressed="false" title="Construir"><svg><use href="#i-martillo"/></svg><span class="txt">Construir</span></button>
+    <button class="grande" data-cajon="semillas" aria-pressed="false" title="Tienda de semillas"><svg><use href="#i-semillas"/></svg><span class="txt">Semillas</span></button>
+    <button class="grande" data-cajon="tecnologia" aria-pressed="false" title="Árbol tecnológico"><svg><use href="#i-mejora"/></svg><span class="txt">Tecnología</span></button>
+    <button class="grande" data-cajon="mercado" aria-pressed="false" title="Mercado y bodega"><svg><use href="#i-moneda"/></svg><span class="txt">Mercado</span><span class="globo verde" id="globo-bodega" hidden>0</span></button>
+    <button class="grande" data-cajon="pedidos" aria-pressed="false" title="Pedidos"><svg><use href="#i-contrato"/></svg><span class="txt">Pedidos</span><span class="globo" id="globo-pedidos" hidden>0</span></button>
+    <button class="grande" data-cajon="guia" aria-pressed="false" title="Guía"><svg><use href="#i-libro"/></svg><span class="txt">Guía</span></button>
+    <button class="grande" data-cajon="bitacora" aria-pressed="false" title="Bitácora"><svg><use href="#i-bitacora"/></svg><span class="txt">Bitácora</span><span class="globo" id="globo-bpa" hidden>!</span></button>
+  </nav>
+  <!-- DIARIO: registro en vivo de todo lo que pasa -->
+  <section class="tarjeta diario" id="diario" aria-label="Diario del invernadero">
+    <header id="diario-cab" role="button" tabindex="0" aria-expanded="true"><svg><use href="#i-bitacora"/></svg><b>Diario</b><span class="flechita">▼</span></header>
+    <div class="ultimo" id="diario-ultimo"></div>
+    <div class="lista" id="diario-lista" aria-live="polite"></div>
+    <div class="pie"><span>Todo lo que haces queda anotado.</span><button class="enlace" id="b-creditos2">Créditos</button></div>
+  </section>
+  <div class="esquina" style="display:flex;gap:6px"><button class="boton peq" id="b-creditos">Créditos</button><button class="boton peq" id="b-nuevo">Nuevo juego</button></div>
+  <div class="avisos" id="avisos"></div>
+  <!-- MODO DECORAR (Fase 5) -->
+  <section class="tarjeta modo-deco" id="modo-deco" hidden><span id="deco-ic"></span><div><b id="deco-t">Decorar</b><span id="deco-s">Toca el pasto para colocar.</span></div><button class="boton peq" id="deco-quitar">Quitar</button><button class="boton verde peq" id="deco-fin">Terminar</button></section>
+  <!-- ALERTA DE CLIMA con cuenta regresiva -->
+  <section class="tarjeta evento-mercado" id="evento-mercado" role="status" hidden><span id="ev-ic"></span><div><b id="ev-t"></b><small id="ev-s"></small></div><button class="boton peq" id="ev-b">Ver precios</button></section>
+  <section class="tarjeta alerta-clima" id="alerta-clima" role="alert" hidden><span id="alerta-ic"></span><div><b id="alerta-t"></b><small id="alerta-s"></small></div><button class="boton verde peq" id="alerta-b">Proteger</button></section>
+  <!-- MINI-TUTORIAL -->
+  <section class="tarjeta tutorial" id="tutorial" hidden aria-live="polite"><span class="paso" id="tut-n">1</span><div style="flex:1"><b id="tut-t"></b><p id="tut-p"></p><div class="fila-e"><span class="puntos" id="tut-puntos"></span><button class="boton peq" id="tut-saltar" style="margin-left:auto">Saltar tutorial</button><button class="boton verde peq" id="tut-ok" hidden>¡Entendido!</button></div></div></section>
+</div>
+<div id="radial" hidden></div>
+<div class="pista" id="pista" hidden></div>
+<!-- JUEGAZO · ventana de «¡Nivel Subido!» -->
+<div class="subida" id="subida" hidden aria-live="assertive"><div class="tarjeta"><div class="estrella-n" id="subida-n">2</div><b>¡Nivel Subido!</b><span id="subida-t">Ahora eres Nivel 2</span><div class="desbloq" id="subida-d"></div></div></div>
+<!-- CRÉDITOS DEL EQUIPO -->
+<div class="velo" id="velo-creditos" hidden>
+  <section class="tarjeta creditos" role="dialog" aria-modal="true" aria-labelledby="cr-t">
+    <svg style="width:56px;height:56px"><use href="#i-lechuga"/></svg>
+    <h2 id="cr-t">Invernadero Tycoon 3D</h2>
+    <p class="sub">Proyecto STEAM · Invernadero automatizado</p>
+    <div class="etq" style="margin-bottom:8px">Equipo de desarrollo</div>
+    <ul><li>QUIÑONES GUTIERREZ</li><li>HERNANDEZ SARDINA</li><li>PEREZ GALLEGOS</li><li>RODRIGUEZ MATA</li></ul>
+    <button class="boton verde" id="cr-cerrar">Cerrar</button>
+  </section>
+</div>
+<!-- MINIJUEGO DE RIEGO: mantener presionado y soltar en la zona verde -->
+<section class="tarjeta riego" id="riego" hidden aria-label="Regar">
+  <header><svg class="ic"><use href="#i-regadera"/></svg><b id="riego-t">Regar</b><button class="boton peq" id="riego-cerrar">Listo</button></header>
+  <div class="barra" aria-hidden="true"><i class="nivel" id="riego-nivel"></i><i class="marca" id="riego-m1" style="left:60%"></i><i class="marca" id="riego-m2" style="left:85%"></i><span class="num" id="riego-num">0 %</span></div>
+  <div class="zonas" id="riego-zonas"><span>Seca</span><span>Ideal</span><span>¡Ahoga!</span></div>
+  <button class="b-mantener" id="b-mantener"><svg><use href="#i-gota"/></svg>Mantén presionado para regar</button>
+  <div class="estado-riego" id="riego-estado" aria-live="polite">Suelta el botón cuando la barra llegue a la zona verde.</div>
+</section>
+<div class="flecha-tut" id="flecha-tut" hidden><svg viewBox="0 0 40 48" width="40" height="48"><path d="M12 2h16v22h10L20 46 2 24h10z" fill="#F5B700" stroke="#8A6400" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+
+<script src="vendor/babylon/babylon.js"></script>
+<script src="vendor/babylon/babylon.skyMaterial.min.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/configuracion.js"></script>
+<script src="js/fisica.js"></script>
+<script src="js/nucleo.js"></script>
+<script src="js/escena.js"></script>
+<script src="js/reglas.js"></script>
+<script src="js/simulacion.js"></script>
+<script src="js/piezas.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/laboratorio.js"></script>
+<script src="js/interfaz.js"></script>
+<script src="js/decoracion.js"></script>
+<script src="js/progreso.js"></script>
+<script src="js/construccion.js"></script>
+<script src="js/mercado.js"></script>
+<script src="js/telemetria.js"></script>
+<script src="js/banco.js"></script>
+<script src="js/steam.js"></script>
+<script src="js/guardado.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

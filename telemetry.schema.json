@@ -1,0 +1,612 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "invernadero-automatizado-steam/telemetry.schema.json",
+  "title": "Evento de telemetría · Invernadero automatizado STEAM",
+  "description": "Cada acción relevante del estudiante en el juego emite un evento con estos campos comunes y un objeto «datos» que depende del tipo. js/telemetria.js valida los campos obligatorios antes de registrar.",
+  "type": "object",
+  "required": [
+    "v",
+    "id",
+    "tipo",
+    "ts",
+    "t_ms",
+    "sesion",
+    "alumno",
+    "fase",
+    "datos"
+  ],
+  "properties": {
+    "v": {
+      "const": 1,
+      "description": "Versión del formato del evento."
+    },
+    "id": {
+      "type": "string",
+      "description": "Identificador único del evento dentro de la sesión (sesion-número)."
+    },
+    "tipo": {
+      "enum": [
+        "sesion_iniciada",
+        "fase_desbloqueada",
+        "fase_completada",
+        "leccion_abierta",
+        "leccion_respondida",
+        "matematicas_intento",
+        "ciencia_intento",
+        "objeto_colocado",
+        "pieza_inspeccionada",
+        "programa_ejecutado",
+        "diseno_entregado",
+        "planta_sembrada",
+        "cosecha_realizada",
+        "planta_perdida",
+        "riego_aplicado",
+        "error"
+      ]
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Fecha y hora ISO 8601 del navegador."
+    },
+    "t_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Milisegundos desde que empezó la sesión."
+    },
+    "sesion": {
+      "type": "string",
+      "description": "Identificador aleatorio de la sesión."
+    },
+    "alumno": {
+      "type": "string",
+      "description": "Valor del parámetro ?alumno=ID de la URL, o «anonimo»."
+    },
+    "fase": {
+      "enum": [
+        "M",
+        "S",
+        "E",
+        "T",
+        "A",
+        null
+      ],
+      "description": "Fase activa cuando ocurrió el evento."
+    },
+    "datos": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "sesion_iniciada"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "version",
+              "motor"
+            ],
+            "properties": {
+              "version": {
+                "type": "string"
+              },
+              "motor": {
+                "type": "string"
+              },
+              "pantalla": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "enum": [
+              "fase_desbloqueada",
+              "fase_completada"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "fase"
+            ],
+            "properties": {
+              "fase": {
+                "enum": [
+                  "M",
+                  "S",
+                  "E",
+                  "T",
+                  "A"
+                ]
+              },
+              "duracion_s": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "leccion_abierta"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "modulo"
+            ],
+            "properties": {
+              "modulo": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "leccion_respondida"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "modulo",
+              "pregunta",
+              "respuesta",
+              "correcta"
+            ],
+            "properties": {
+              "modulo": {
+                "type": "string"
+              },
+              "pregunta": {
+                "type": "string"
+              },
+              "respuesta": {
+                "type": "integer"
+              },
+              "correcta": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "matematicas_intento"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "problema",
+              "respuesta",
+              "esperado",
+              "unidad",
+              "correcto",
+              "intento"
+            ],
+            "properties": {
+              "problema": {
+                "enum": [
+                  "area",
+                  "litros",
+                  "tiempo"
+                ]
+              },
+              "respuesta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "esperado": {
+                "type": "number"
+              },
+              "unidad": {
+                "type": "string"
+              },
+              "correcto": {
+                "type": "boolean"
+              },
+              "intento": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "ciencia_intento"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "accion",
+              "ph",
+              "n",
+              "p",
+              "k",
+              "ph_en_rango",
+              "npk_en_rango"
+            ],
+            "properties": {
+              "accion": {
+                "enum": [
+                  "medir",
+                  "cal",
+                  "azufre",
+                  "composta",
+                  "N",
+                  "P",
+                  "K",
+                  "cultivo"
+                ]
+              },
+              "cultivo": {
+                "type": "string"
+              },
+              "ph": {
+                "type": "number"
+              },
+              "n": {
+                "type": "number"
+              },
+              "p": {
+                "type": "number"
+              },
+              "k": {
+                "type": "number"
+              },
+              "ph_en_rango": {
+                "type": "boolean"
+              },
+              "npk_en_rango": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "objeto_colocado"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "paso",
+              "piezas",
+              "orden_correcto"
+            ],
+            "properties": {
+              "paso": {
+                "type": "integer"
+              },
+              "piezas": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "orden_correcto": {
+                "type": "boolean"
+              },
+              "costo": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "pieza_inspeccionada"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "pieza"
+            ],
+            "properties": {
+              "pieza": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "programa_ejecutado"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "bloques",
+              "dias",
+              "resultado",
+              "aprobado"
+            ],
+            "properties": {
+              "bloques": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "dias": {
+                "type": "number"
+              },
+              "aprobado": {
+                "type": "boolean"
+              },
+              "resultado": {
+                "type": "object",
+                "required": [
+                  "salud",
+                  "agua_L",
+                  "lamina_mm",
+                  "tiempo_en_rango",
+                  "tanque_vacio"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "diseno_entregado"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "orientacion",
+              "cubierta",
+              "ventilacion_pct",
+              "sombra",
+              "color",
+              "justificacion_caracteres",
+              "t_max",
+              "t_min",
+              "aprobado"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "planta_sembrada"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "maceta",
+              "cultivo"
+            ],
+            "properties": {
+              "maceta": {
+                "type": "integer"
+              },
+              "cultivo": {
+                "type": "string"
+              },
+              "mutante": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "cosecha_realizada"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "maceta",
+              "cultivo",
+              "salud",
+              "destino"
+            ],
+            "properties": {
+              "maceta": {
+                "type": "integer"
+              },
+              "cultivo": {
+                "type": "string"
+              },
+              "salud": {
+                "type": "number"
+              },
+              "destino": {
+                "enum": [
+                  "bodega",
+                  "pedido",
+                  "venta",
+                  "sin_valor"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "planta_perdida"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "maceta",
+              "cultivo",
+              "causa"
+            ],
+            "properties": {
+              "maceta": {
+                "type": "integer"
+              },
+              "cultivo": {
+                "type": "string"
+              },
+              "causa": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "riego_aplicado"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "maceta",
+              "litros",
+              "lamina_mm",
+              "metodo"
+            ],
+            "properties": {
+              "maceta": {
+                "type": "integer"
+              },
+              "litros": {
+                "type": "number"
+              },
+              "lamina_mm": {
+                "type": "number"
+              },
+              "metodo": {
+                "enum": [
+                  "manual",
+                  "boton",
+                  "arduino",
+                  "programa"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "error"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "mensaje"
+            ],
+            "properties": {
+              "mensaje": {
+                "type": "string"
+              },
+              "origen": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

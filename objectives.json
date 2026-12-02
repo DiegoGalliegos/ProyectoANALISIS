@@ -1,0 +1,146 @@
+{
+  "version": "2.0.0",
+  "descripcion": "Objetivos de aprendizaje por fase. «evidencia» indica qué eventos de telemetría (telemetry.schema.json) demuestran el logro y con qué condición.",
+  "objetivos": [
+    {
+      "id": "OBJ-M1",
+      "fase": "M",
+      "nivel": [
+        "primaria",
+        "secundaria"
+      ],
+      "descripcion": "Calcula el área de cultivo de la maceta circular y la expresa en metros cuadrados.",
+      "evidencia": {
+        "evento": "matematicas_intento",
+        "condicion": "problema = 'area' y correcto = true"
+      }
+    },
+    {
+      "id": "OBJ-M2",
+      "fase": "M",
+      "nivel": [
+        "secundaria"
+      ],
+      "descripcion": "Calcula los litros de riego a partir de la lámina (L/m²) y el tiempo de bomba a partir del caudal (L/h).",
+      "evidencia": {
+        "evento": "matematicas_intento",
+        "condicion": "problema en ['litros', 'tiempo'] y correcto = true"
+      }
+    },
+    {
+      "id": "OBJ-S1",
+      "fase": "S",
+      "nivel": [
+        "primaria",
+        "secundaria"
+      ],
+      "descripcion": "Mide el pH del sustrato y lo corrige con cal o azufre hasta el rango 6.0–7.0.",
+      "evidencia": {
+        "evento": "ciencia_intento",
+        "condicion": "ph_en_rango = true al terminar la fase"
+      }
+    },
+    {
+      "id": "OBJ-S2",
+      "fase": "S",
+      "nivel": [
+        "secundaria"
+      ],
+      "descripcion": "Equilibra nitrógeno, fósforo y potasio para el cultivo elegido aplicando la ley del mínimo.",
+      "evidencia": {
+        "evento": "ciencia_intento",
+        "condicion": "npk_en_rango = true al terminar la fase"
+      }
+    },
+    {
+      "id": "OBJ-S3",
+      "fase": "S",
+      "nivel": [
+        "primaria",
+        "secundaria"
+      ],
+      "descripcion": "Explica el ciclo del agua y el efecto invernadero dentro del modelo (evapotranspiración, condensación, balance de calor).",
+      "evidencia": {
+        "evento": "leccion_respondida",
+        "condicion": "modulo = 'L3' con al menos 3 respuestas correctas"
+      }
+    },
+    {
+      "id": "OBJ-E1",
+      "fase": "E",
+      "nivel": [
+        "primaria",
+        "secundaria"
+      ],
+      "descripcion": "Construye en orden las piezas esenciales: cimiento, estructura, cubierta, maceta, riego y Arduino.",
+      "evidencia": {
+        "evento": "objeto_colocado",
+        "condicion": "las 6 piezas esenciales con orden_correcto = true"
+      }
+    },
+    {
+      "id": "OBJ-E2",
+      "fase": "E",
+      "nivel": [
+        "primaria",
+        "secundaria"
+      ],
+      "descripcion": "Explica la función de las piezas y las reglas de seguridad eléctrica.",
+      "evidencia": {
+        "evento": "leccion_respondida",
+        "condicion": "modulo = 'L4' con al menos 3 respuestas correctas"
+      }
+    },
+    {
+      "id": "OBJ-T1",
+      "fase": "T",
+      "nivel": [
+        "primaria",
+        "secundaria"
+      ],
+      "descripcion": "Programa con bloques la regla de riego con umbral y margen (histéresis).",
+      "evidencia": {
+        "evento": "programa_ejecutado",
+        "condicion": "el programa incluye un bloque de encendido y uno de apagado"
+      }
+    },
+    {
+      "id": "OBJ-T2",
+      "fase": "T",
+      "nivel": [
+        "secundaria"
+      ],
+      "descripcion": "Valida su programa en la maqueta de laboratorio (3 días, bidón de 20 L) antes de cargarlo al Arduino del invernadero.",
+      "evidencia": {
+        "evento": "programa_ejecutado",
+        "condicion": "aprobado = true"
+      }
+    },
+    {
+      "id": "OBJ-A1",
+      "fase": "A",
+      "nivel": [
+        "primaria",
+        "secundaria"
+      ],
+      "descripcion": "Mejora su invernadero (ventilación, sombra, masa térmica, protección nocturna) para mantener 10–32 °C en el día de prueba.",
+      "evidencia": {
+        "evento": "diseno_entregado",
+        "condicion": "aprobado = true"
+      }
+    },
+    {
+      "id": "OBJ-A2",
+      "fase": "A",
+      "nivel": [
+        "primaria",
+        "secundaria"
+      ],
+      "descripcion": "Entrega una ficha de diseño con una justificación escrita de sus decisiones.",
+      "evidencia": {
+        "evento": "diseno_entregado",
+        "condicion": "justificacion_caracteres >= 80"
+      }
+    }
+  ]
+}

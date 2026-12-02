@@ -1,0 +1,137 @@
+{
+  "version": "2.0.0",
+  "descripcion": "Seis módulos teóricos del Invernadero automatizado STEAM. Cada módulo pertenece a una fase y termina con preguntas de opción múltiple. «correcta» es el índice (desde 0) de la opción correcta.",
+  "modulos": [
+    {
+      "id": "L1",
+      "fase": "M",
+      "titulo": "Medir para cultivar: área, volumen y caudal",
+      "minutos": 20,
+      "objetivos": ["OBJ-M1", "OBJ-M2"],
+      "contenido": [
+        "Antes de armar hay que medir. La maceta es una llanta acostada: el hueco donde va la tierra es un círculo. Su área es A = π × r², donde r es el radio (la mitad del diámetro).",
+        "En riego se usa el metro cuadrado (m²). Para pasar de centímetros cuadrados a metros cuadrados se divide entre 10 000, porque 1 m = 100 cm y 1 m² = 100 × 100 cm².",
+        "La lámina de riego dice cuánta agua cae sobre cada metro cuadrado. 1 litro repartido en 1 m² forma una capa de 1 mm de alto, así que 1 L/m² = 1 mm. Si una planta necesita 5 mm al día, hay que darle 5 L por cada metro cuadrado.",
+        "El caudal es cuánta agua mueve la bomba por unidad de tiempo, por ejemplo 80 L/h. Tiempo de riego = litros necesarios ÷ caudal. Con 0.6 L y una bomba de 80 L/h: 0.6 ÷ 80 = 0.0075 h, que son 27 segundos."
+      ],
+      "formulas": ["A = π × r²", "1 m² = 10 000 cm²", "1 L/m² = 1 mm de lámina", "litros = lámina (mm) × área (m²)", "tiempo = litros ÷ caudal"],
+      "fuentes": ["Allen, R. G., Pereira, L. S., Raes, D. y Smith, M. (1998). Crop evapotranspiration. FAO Irrigation and Drainage Paper 56. FAO, Roma."],
+      "preguntas": [
+        { "id": "L1-P1", "enunciado": "La llanta tiene un hueco de 40 cm de diámetro. ¿Cuál es su área aproximada?", "opciones": ["126 cm²", "1 257 cm²", "5 027 cm²", "40 cm²"], "correcta": 1, "explicacion": "El radio es 20 cm: π × 20² ≈ 1 257 cm²." },
+        { "id": "L1-P2", "enunciado": "¿Cuántos metros cuadrados son 2 500 cm²?", "opciones": ["25 m²", "2.5 m²", "0.25 m²", "0.025 m²"], "correcta": 2, "explicacion": "Se divide entre 10 000: 2 500 ÷ 10 000 = 0.25 m²." },
+        { "id": "L1-P3", "enunciado": "Una lámina de riego de 4 mm sobre 0.5 m² equivale a…", "opciones": ["2 L", "8 L", "0.4 L", "4 L"], "correcta": 0, "explicacion": "1 mm = 1 L/m², así que 4 L/m² × 0.5 m² = 2 L." },
+        { "id": "L1-P4", "enunciado": "La bomba mueve 60 L/h. ¿Cuánto tarda en regar 1 L?", "opciones": ["6 s", "60 s", "10 min", "1 h"], "correcta": 1, "explicacion": "1 ÷ 60 h = 1/60 h = 1 minuto = 60 s." }
+      ]
+    },
+    {
+      "id": "L2",
+      "fase": "S",
+      "titulo": "El suelo vivo: sustrato, pH y N-P-K",
+      "minutos": 25,
+      "objetivos": ["OBJ-S1", "OBJ-S2"],
+      "contenido": [
+        "El sustrato («la masa») es una mezcla de tierra, composta y arena. La tierra guarda agua y minerales, la composta aporta materia orgánica y nutrientes, y la arena deja pasar el aire y el agua sobrante.",
+        "El pH mide qué tan ácido o básico es el suelo, en una escala de 0 a 14 donde 7 es neutro. La mayoría de las hortalizas absorben mejor los nutrientes con un pH entre 6.0 y 7.0. Fuera de ese rango los nutrientes siguen en la tierra, pero la raíz casi no los puede tomar.",
+        "Para subir el pH de un suelo ácido se agrega cal agrícola; para bajarlo en un suelo alcalino se agrega azufre o materia orgánica. Los cambios son lentos, por eso se corrige poco a poco y se vuelve a medir.",
+        "Los tres nutrientes principales se escriben N-P-K. El nitrógeno (N) forma hojas verdes; el fósforo (P) ayuda a las raíces y las flores; el potasio (K) fortalece frutos y defensas. La planta crece al ritmo del nutriente que más le falta (ley del mínimo de Liebig).",
+        "El agua que escurre por el fondo de la maceta arrastra nitrógeno: regar de más no solo desperdicia agua, también lava los nutrientes."
+      ],
+      "formulas": ["pH ideal para hortalizas: 6.0 – 7.0", "Crecimiento limitado por el nutriente más escaso (ley del mínimo)"],
+      "fuentes": ["Brady, N. C. y Weil, R. R. (2017). The Nature and Properties of Soils (15.ª ed.). Pearson.", "Demaestri, M. y Viale, S. Guía de cultivo en invernadero, caps. 4 y 5 (documento técnico del proyecto)."],
+      "preguntas": [
+        { "id": "L2-P1", "enunciado": "Un suelo tiene pH 5.2. ¿Qué conviene agregar?", "opciones": ["Azufre", "Cal agrícola", "Sal", "Más arena"], "correcta": 1, "explicacion": "pH 5.2 es ácido; la cal lo sube hacia el rango 6.0–7.0." },
+        { "id": "L2-P2", "enunciado": "¿Qué nutriente da sobre todo hojas verdes?", "opciones": ["Nitrógeno (N)", "Fósforo (P)", "Potasio (K)", "Calcio (Ca)"], "correcta": 0, "explicacion": "El nitrógeno forma la clorofila y las hojas." },
+        { "id": "L2-P3", "enunciado": "La planta tiene mucho N y K pero muy poco P. ¿Cómo crecerá?", "opciones": ["Muy rápido", "Al ritmo del fósforo, que es el que falta", "Igual que siempre", "Solo de noche"], "correcta": 1, "explicacion": "Ley del mínimo: el nutriente más escaso pone el límite." },
+        { "id": "L2-P4", "enunciado": "¿Para qué sirve la arena en la mezcla 2 : 1 : 1?", "opciones": ["Para dar nutrientes", "Para subir el pH", "Para que el agua drene y entre aire", "Para que la tierra pese menos"], "correcta": 2, "explicacion": "La arena evita que la tierra se apelmace y ahogue las raíces." }
+      ]
+    },
+    {
+      "id": "L3",
+      "fase": "S",
+      "titulo": "El ciclo del agua y el efecto invernadero",
+      "minutos": 25,
+      "objetivos": ["OBJ-S3"],
+      "contenido": [
+        "Dentro del invernadero ocurre un ciclo del agua en miniatura: la bomba lleva agua a la tierra, las raíces la toman, las hojas la sueltan como vapor (transpiración) y la tierra también la pierde (evaporación). A las dos juntas se les llama evapotranspiración.",
+        "El vapor se queda en el aire. Cuando el plástico del techo se enfría, sobre todo de noche, el aire que lo toca baja de su punto de rocío y el vapor se condensa en gotitas que escurren de vuelta a la tierra.",
+        "Efecto invernadero: la luz del sol atraviesa el plástico y calienta la tierra y las hojas. Ese calor sale con dificultad porque el plástico frena el aire caliente. El balance es: calor que entra (sol) − calor que se pierde por el techo − calor que se lleva el aire al ventilar − calor que se gasta en evaporar agua.",
+        "Abrir una ventana cambia mucho el balance: entra aire fresco, sale aire caliente y húmedo, baja la temperatura y baja la humedad. Por eso se ventila al mediodía y se cierra en la noche.",
+        "Mientras más caliente y soleado, más agua evapora la planta: el riego depende del clima, no solo de un número fijo."
+      ],
+      "formulas": ["Evapotranspiración (Priestley-Taylor): ET = 1.26 × Δ ÷ (Δ + γ) × Rn ÷ λ", "Presión de vapor de saturación: es = 0.6108 × e^(17.27 T ÷ (T + 237.3)) kPa", "Balance de calor: entra el sol; sale por el techo (U × ΔT), por la ventilación y por la evaporación"],
+      "fuentes": ["Allen, R. G. et al. (1998). FAO Irrigation and Drainage Paper 56, ecuaciones 11 y 13.", "Priestley, C. H. B. y Taylor, R. J. (1972). On the assessment of surface heat flux and evaporation using large-scale parameters. Monthly Weather Review, 100(2), 81–92.", "ASABE EP406.4: Heating, Ventilating and Cooling Greenhouses."],
+      "preguntas": [
+        { "id": "L3-P1", "enunciado": "¿Por qué aparecen gotas en el techo por la noche?", "opciones": ["Porque llueve adentro", "Porque el plástico frío condensa el vapor del aire", "Porque la bomba salpica", "Porque el plástico suda"], "correcta": 1, "explicacion": "El aire húmedo toca el plástico frío, baja de su punto de rocío y el vapor se vuelve líquido." },
+        { "id": "L3-P2", "enunciado": "Evapotranspiración es…", "opciones": ["El agua que sale de la bomba", "La evaporación del suelo más la transpiración de las hojas", "La lluvia dentro del invernadero", "El agua que se escurre por el fondo"], "correcta": 1, "explicacion": "Se suman las dos salidas de agua hacia el aire." },
+        { "id": "L3-P3", "enunciado": "Al abrir la ventana a mediodía, la temperatura dentro…", "opciones": ["Sube", "Baja, porque sale el aire caliente", "No cambia", "Se vuelve igual a 0 °C"], "correcta": 1, "explicacion": "La ventilación saca calor y humedad." },
+        { "id": "L3-P4", "enunciado": "En un día caluroso y soleado, la planta necesita…", "opciones": ["Menos agua", "La misma agua que de noche", "Más agua, porque evapora más", "Nada de agua"], "correcta": 2, "explicacion": "Con más energía del sol, la evapotranspiración aumenta." }
+      ]
+    },
+    {
+      "id": "L4",
+      "fase": "E",
+      "titulo": "Estructuras y circuitos: armar con seguridad",
+      "minutos": 20,
+      "objetivos": ["OBJ-E1", "OBJ-E2"],
+      "contenido": [
+        "El arco es una de las formas más fuertes: reparte el peso y el empuje del viento hacia los apoyos. Por eso los invernaderos de túnel usan arcos a la misma distancia.",
+        "La base reparte el peso de la tierra mojada, que puede pasar de 10 kg. Si el peso se concentra en un punto, la tabla se dobla.",
+        "Un circuito necesita un camino cerrado: la corriente sale por 5V, pasa por el componente y regresa por GND. Unir 5V con GND sin nada en medio es un cortocircuito.",
+        "Un pin del Arduino UNO entrega muy poca corriente (se recomiendan unos 20 mA). La bomba pide alrededor de 200 mA, por eso el Arduino no la enciende directo: usa un relé, un interruptor que se activa con una señal pequeña.",
+        "El agua y la electricidad no se mezclan: la placa y el relé van en una caja cerrada, lejos del tanque. Siempre se revisa con un adulto antes de conectar la energía."
+      ],
+      "formulas": ["Potencia: P = V × I", "Ley de Ohm: V = I × R"],
+      "fuentes": ["Arduino. Arduino UNO R3 — documentación técnica (corriente por pin de E/S).", "Guía Qorichacra de construcción de invernaderos, sección 2 (documento técnico del proyecto)."],
+      "preguntas": [
+        { "id": "L4-P1", "enunciado": "¿Por qué el Arduino usa un relé para la bomba?", "opciones": ["Porque la bomba pide más corriente de la que da un pin", "Porque el relé hace la bomba más rápida", "Porque el relé mide la humedad", "Por decoración"], "correcta": 0, "explicacion": "Un pin da unos 20 mA y la bomba pide unos 200 mA." },
+        { "id": "L4-P2", "enunciado": "Con 5 V y 0.2 A, ¿cuánta potencia usa la bomba?", "opciones": ["0.04 W", "1 W", "25 W", "5.2 W"], "correcta": 1, "explicacion": "P = V × I = 5 × 0.2 = 1 W." },
+        { "id": "L4-P3", "enunciado": "¿Qué pasa si unes 5V con GND directamente?", "opciones": ["Nada", "Se prende la bomba", "Un cortocircuito", "Se mide la temperatura"], "correcta": 2, "explicacion": "La corriente no tiene nada que la limite: es un corto." },
+        { "id": "L4-P4", "enunciado": "¿Por qué el techo tiene forma de arco?", "opciones": ["Porque usa menos plástico", "Porque reparte el peso y el empuje del viento", "Porque es más barato pintarlo", "Porque así cabe el Arduino"], "correcta": 1, "explicacion": "El arco lleva las fuerzas hacia los apoyos." }
+      ]
+    },
+    {
+      "id": "L5",
+      "fase": "T",
+      "titulo": "Sensores, Arduino y programación por bloques",
+      "minutos": 25,
+      "objetivos": ["OBJ-T1", "OBJ-T2"],
+      "contenido": [
+        "Un sistema automático repite tres pasos sin parar: leer (sensores), decidir (programa) y actuar (bomba, ventilador).",
+        "El sensor de humedad de suelo da un número: más alto con tierra seca y más bajo con tierra mojada. Con una regla de tres se convierte a porcentaje: humedad % = (SECO − lectura) ÷ (SECO − MOJADO) × 100.",
+        "La decisión se escribe con desigualdades. «Si humedad < 40 % → bomba encendida». Si apagamos en el mismo número, la bomba prende y apaga a cada segundo; por eso se usa un margen (histéresis): se apaga hasta llegar a 40 % + margen.",
+        "Regar por tiempo y caudal es más preciso que regar «hasta que se vea mojado»: si la bomba da 80 L/h y quieres 0.6 L, la enciendes 27 segundos.",
+        "Los bloques de programación son la misma lógica que el código Arduino, pero se arman sin escribir. Cada bloque corresponde a una instrucción: SI … ENTONCES …, ENCENDER BOMBA, ESPERAR."
+      ],
+      "formulas": ["humedad % = (SECO − lectura) ÷ (SECO − MOJADO) × 100", "si humedad < X → ON; si humedad ≥ X + margen → OFF"],
+      "fuentes": ["Benítez et al. (2025). Sistema de riego automatizado con Arduino. ACOFI (documento técnico del proyecto).", "Arduino. Referencia del lenguaje: analogRead(), map(), digitalWrite()."],
+      "preguntas": [
+        { "id": "L5-P1", "enunciado": "SECO = 520, MOJADO = 260 y la lectura es 390. ¿Qué humedad marca?", "opciones": ["25 %", "50 %", "75 %", "39 %"], "correcta": 1, "explicacion": "(520 − 390) ÷ 260 × 100 = 50 %." },
+        { "id": "L5-P2", "enunciado": "¿Para qué sirve el margen (histéresis)?", "opciones": ["Para que la bomba no prenda y apague a cada segundo", "Para medir la temperatura", "Para gastar más agua", "Para que el sensor no se oxide"], "correcta": 0, "explicacion": "Separa el punto de encendido del de apagado." },
+        { "id": "L5-P3", "enunciado": "¿Cuál es el orden del ciclo de control?", "opciones": ["Actuar → leer → decidir", "Leer → decidir → actuar", "Decidir → actuar → leer", "Solo actuar"], "correcta": 1, "explicacion": "Primero se mide, luego se decide y al final se actúa." },
+        { "id": "L5-P4", "enunciado": "La bomba da 120 L/h. Para 0.5 L, ¿cuántos segundos se enciende?", "opciones": ["5 s", "15 s", "30 s", "60 s"], "correcta": 1, "explicacion": "0.5 ÷ 120 h = 0.00417 h × 3 600 = 15 s." }
+      ]
+    },
+    {
+      "id": "L6",
+      "fase": "A",
+      "titulo": "Diseño bioclimático: forma, orientación y color",
+      "minutos": 20,
+      "objetivos": ["OBJ-A1", "OBJ-A2"],
+      "contenido": [
+        "El diseño bioclimático usa el sol, el viento y los materiales para que el invernadero se mantenga en buen clima con poca energía.",
+        "Orientación: con la cumbrera de este a oeste, la cara larga mira al sol del mediodía y entra más luz en invierno; con la cumbrera de norte a sur la luz es más pareja durante el día.",
+        "Ventilación: las aberturas deben sumar alrededor de una cuarta parte del área lateral para sacar el calor. Las ventanas arriba (lucarnas) aprovechan que el aire caliente sube (efecto chimenea).",
+        "Materiales y color: un plástico más transparente deja pasar más luz y calor; una malla sombra baja la temperatura en verano. Los colores claros reflejan calor y los oscuros lo absorben.",
+        "La presentación también es diseño: una ficha clara, con colores que significan algo (rojo = energía, azul = agua), ayuda a que otros entiendan y repliquen el proyecto."
+      ],
+      "formulas": ["Área de ventilación ≈ 25 % del área lateral"],
+      "fuentes": ["Guía Qorichacra de invernaderos, secciones 2.1–2.3 y 5.3.9 (documento técnico del proyecto).", "INIA (2020). Construcción de invernaderos con polietileno y policarbonato, Boletín 321, §3.5."],
+      "preguntas": [
+        { "id": "L6-P1", "enunciado": "¿Por qué las ventanas altas ayudan a enfriar?", "opciones": ["Porque el aire caliente sube y sale por arriba", "Porque entra más sol", "Porque son más bonitas", "Porque frenan el viento"], "correcta": 0, "explicacion": "Es el efecto chimenea." },
+        { "id": "L6-P2", "enunciado": "¿Qué aporta una malla sombra en verano?", "opciones": ["Más calor", "Baja la temperatura y el golpe de sol", "Más humedad en la tierra", "Nada"], "correcta": 1, "explicacion": "Bloquea parte de la radiación." },
+        { "id": "L6-P3", "enunciado": "Un color claro en la estructura…", "opciones": ["Absorbe más calor", "Refleja más calor", "Hace crecer más rápido la planta", "Atrae plagas"], "correcta": 1, "explicacion": "Los colores claros reflejan más radiación." },
+        { "id": "L6-P4", "enunciado": "Las aberturas para ventilar deben sumar cerca de…", "opciones": ["1 % del área lateral", "25 % del área lateral", "100 % del área", "No hacen falta"], "correcta": 1, "explicacion": "Así se renueva el aire caliente con suficiente rapidez." }
+      ]
+    }
+  ]
+}

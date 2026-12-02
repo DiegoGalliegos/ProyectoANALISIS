@@ -1,0 +1,196 @@
+{
+  "version": "2.0.0",
+  "descripcion": "Rúbricas por fase. Cuatro niveles de desempeño; cada criterio dice qué observar y qué evidencia de telemetría lo respalda.",
+  "niveles": [
+    {
+      "id": 1,
+      "nombre": "Inicial"
+    },
+    {
+      "id": 2,
+      "nombre": "En desarrollo"
+    },
+    {
+      "id": 3,
+      "nombre": "Logrado"
+    },
+    {
+      "id": 4,
+      "nombre": "Destacado"
+    }
+  ],
+  "rubricas": [
+    {
+      "id": "RUB-M",
+      "fase": "M",
+      "objetivos": [
+        "OBJ-M1",
+        "OBJ-M2"
+      ],
+      "criterios": [
+        {
+          "id": "M-C1",
+          "nombre": "Área de cultivo",
+          "evidencia": "matematicas_intento (problema = area)",
+          "descriptores": [
+            "No llega al resultado.",
+            "Llega al resultado en cm² pero no lo convierte a m².",
+            "Calcula el área en m² con hasta 3 intentos.",
+            "Calcula el área en m² al primer intento y explica la conversión."
+          ]
+        },
+        {
+          "id": "M-C2",
+          "nombre": "Litros y tiempo de riego",
+          "evidencia": "matematicas_intento (problema = litros / tiempo)",
+          "descriptores": [
+            "No relaciona lámina, área y caudal.",
+            "Calcula los litros pero no el tiempo.",
+            "Calcula litros y tiempo con hasta 3 intentos.",
+            "Calcula ambos al primer intento con las unidades correctas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RUB-S",
+      "fase": "S",
+      "objetivos": [
+        "OBJ-S1",
+        "OBJ-S2",
+        "OBJ-S3"
+      ],
+      "criterios": [
+        {
+          "id": "S-C1",
+          "nombre": "Corrección del pH",
+          "evidencia": "ciencia_intento",
+          "descriptores": [
+            "Aplica enmiendas sin medir.",
+            "Corrige el pH pero se pasa del rango.",
+            "Deja el pH entre 6.0 y 7.0.",
+            "Lo deja en rango con el mínimo de aplicaciones y mide antes y después."
+          ]
+        },
+        {
+          "id": "S-C2",
+          "nombre": "Balance N-P-K",
+          "evidencia": "ciencia_intento",
+          "descriptores": [
+            "No identifica qué nutriente falta.",
+            "Corrige un nutriente y descuida otro.",
+            "Deja N, P y K en el rango del cultivo.",
+            "Explica con la ley del mínimo por qué empezó por ese nutriente."
+          ]
+        },
+        {
+          "id": "S-C3",
+          "nombre": "Ciclo del agua y efecto invernadero",
+          "evidencia": "leccion_respondida (L3)",
+          "descriptores": [
+            "0–1 respuestas correctas.",
+            "2 respuestas correctas.",
+            "3 respuestas correctas.",
+            "4 respuestas correctas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RUB-E",
+      "fase": "E",
+      "objetivos": [
+        "OBJ-E1",
+        "OBJ-E2"
+      ],
+      "criterios": [
+        {
+          "id": "E-C1",
+          "nombre": "Secuencia de armado",
+          "evidencia": "objeto_colocado",
+          "descriptores": [
+            "No completa las piezas esenciales.",
+            "Las completa fuera de orden.",
+            "Completa las 6 piezas en orden.",
+            "Las completa en orden y amplía el invernadero."
+          ]
+        },
+        {
+          "id": "E-C2",
+          "nombre": "Función de las piezas",
+          "evidencia": "leccion_respondida (L4)",
+          "descriptores": [
+            "0–1 respuestas correctas en L4.",
+            "2 respuestas correctas.",
+            "3 respuestas correctas.",
+            "4 respuestas correctas y explica el uso del relé."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RUB-T",
+      "fase": "T",
+      "objetivos": [
+        "OBJ-T1",
+        "OBJ-T2"
+      ],
+      "criterios": [
+        {
+          "id": "T-C1",
+          "nombre": "Lógica con bloques",
+          "evidencia": "programa_ejecutado",
+          "descriptores": [
+            "El programa no riega.",
+            "Riega pero no se apaga solo (sin margen).",
+            "Usa encendido y apagado con margen.",
+            "Agrega una regla extra (ventilación o tiempo máximo) que mejora el resultado."
+          ]
+        },
+        {
+          "id": "T-C2",
+          "nombre": "Validación en simulación",
+          "evidencia": "programa_ejecutado (resultado)",
+          "descriptores": [
+            "La planta muere o el tanque se vacía.",
+            "La planta vive pero pasa mucho tiempo fuera de rango.",
+            "Aprueba en la maqueta: salud ≥ 70 %, humedad en rango ≥ 70 % del tiempo, bidón sin vaciarse.",
+            "Aprueba gastando menos agua que el programa de ejemplo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RUB-A",
+      "fase": "A",
+      "objetivos": [
+        "OBJ-A1",
+        "OBJ-A2"
+      ],
+      "criterios": [
+        {
+          "id": "A-C1",
+          "nombre": "Diseño bioclimático",
+          "evidencia": "diseno_entregado (t_max, t_min)",
+          "descriptores": [
+            "El clima simulado sale del rango.",
+            "Solo controla el calor o solo el frío.",
+            "Mantiene 10–32 °C en el día simulado.",
+            "Mantiene el rango y explica el efecto de cada decisión."
+          ]
+        },
+        {
+          "id": "A-C2",
+          "nombre": "Ficha y justificación",
+          "evidencia": "diseno_entregado (justificacion_caracteres)",
+          "descriptores": [
+            "Sin justificación.",
+            "Justificación de menos de 80 caracteres.",
+            "Justifica orientación, ventilación y materiales.",
+            "Relaciona cada decisión con una de las cinco áreas STEAM."
+          ]
+        }
+      ]
+    }
+  ]
+}
