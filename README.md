@@ -1,3 +1,4 @@
+
 # Invernadero Tycoon 3D · STEAM · versión 2.2
 
 Juego educativo 3D para primaria y secundaria. El estudiante construye y administra un invernadero con riego automático (Arduino UNO). Aparte, en el botón «STEAM», tiene cinco fases de aprendizaje que **no bloquean el juego**: puede construir y sembrar desde el principio. Las fases se recorren en orden dentro del apartado y, al completarlas, dan ventajas en la partida. **Esta es la versión final y única del proyecto.**
@@ -166,3 +167,4 @@ Está en «STEAM → 📄 Reporte».
 - **Babylon.js 9.31.3** y `babylonjs-materials` (cielo) 9.31.3, licencia Apache-2.0; ver `vendor/babylon/LICENSE.md`.
 - **Textura `environmentSpecular.env`:** de los recursos oficiales de Babylon.js.
 - **Fuentes** Baloo 2, Atkinson Hyperlegible y JetBrains Mono (Fontsource 5.3.0), licencia OFL-1.1; ver `vendor/fuentes/`.
+
