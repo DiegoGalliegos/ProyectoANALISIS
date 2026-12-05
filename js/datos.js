@@ -5,7 +5,7 @@ window.INV_DATOS = {
  "manifiesto": {
   "slug": "invernadero-tycoon-steam",
   "nombre": "Invernadero Tycoon 3D · STEAM",
-  "version": "2.2.0",
+  "version": "2.6.0",
   "descripcion": "Juego 3D tipo tycoon con un apartado STEAM aparte: el estudiante juega libremente y, cuando quiere, recorre cinco fases (calcular, preparar el suelo, construir, programar con bloques y diseñar) que dan ventajas dentro del juego.",
   "idioma": "es",
   "niveles": [
@@ -158,7 +158,9 @@ window.INV_DATOS = {
   "parametros_url": {
    "alumno": "Identificador del estudiante que se copia en cada evento de telemetría (?alumno=ID).",
    "profesor": "Modo profesor de solo lectura: ?profesor=1&alumno=ID abre la partida guardada de ese alumno y su reporte.",
-   "calidad": "Calidad gráfica: ?calidad=baja o ?calidad=alta."
+   "calidad": "Calidad gráfica: ?calidad=baja o ?calidad=alta.",
+   "semilla": "Semilla del azar de la simulación (?semilla=1234) para repetir un experimento.",
+   "pruebas": "Corre las pruebas automáticas de la simulación (?pruebas=1); no guarda nada."
   },
   "contrato": {
    "lecciones": "lecciones.json",
@@ -167,7 +169,7 @@ window.INV_DATOS = {
    "telemetria": "telemetry.schema.json"
   },
   "pendiente": [
-   "Servidor para reunir las partidas del grupo"
+   "Implementar en la plataforma real las rutas de docs/integracion-plataforma.md con su base de datos y su inicio de sesión"
   ],
   "fuentes_tipograficas": {
    "familias": [
@@ -195,8 +197,13 @@ window.INV_DATOS = {
    "js/mercado.js",
    "js/telemetria.js",
    "js/banco.js",
+   "js/plc.js",
+   "js/tablero.js",
    "js/steam.js",
+   "js/evidencias.js",
    "js/guardado.js",
+   "js/plataforma.js",
+   "js/pruebas.js",
    "js/app.js"
   ],
   "fases_opcionales": "Las fases STEAM no bloquean el juego; se desbloquean en orden solo dentro del apartado STEAM.",
@@ -210,7 +217,15 @@ window.INV_DATOS = {
     "telemetría (últimos 400 eventos)"
    ],
    "por_alumno": true,
-   "exportar_importar": "archivo .json"
+   "exportar_importar": "archivo .json",
+   "seguro": [
+    "nunca borra una partida que falla",
+    "copia de respaldo antes de importar o reemplazar",
+    "validación completa antes de reconstruir",
+    "límite de 3 MB en importaciones",
+    "sin mezcla de identidades entre alumnos",
+    "aviso persistente si no se puede guardar"
+   ]
   },
   "simulacion": {
    "suelo": "infiltración tipo Horton, charco, capacidad de campo 85 %, drenaje y lixiviación de N y K",
@@ -237,6 +252,25 @@ window.INV_DATOS = {
     "imprimir/PDF",
     ".html"
    ]
+  },
+  "retos_extra": {
+   "plc": "Tu primer programa en 5 pasos: lógica de escalera con marcha, paro, enclavamiento, piloto, emergencia y pruebas automáticas",
+   "tablero": "Tablero de control tipo homelab: riel DIN, potencia, corriente, respaldo, 8 pruebas eléctricas, vista 3D y galería del grupo"
+  },
+  "coherencia_simulacion": {
+   "compartido": [
+    "FIS_COMUN (ecuaciones físicas)",
+    "INV.riego (bomba y protección)",
+    "ciclo de control de 10 s"
+   ],
+   "proteccion": "2 esperas de 30 min y bloqueo a la 3.ª falla; rearme manual",
+   "pruebas": 10
+  },
+  "plataforma": {
+   "config": "config/plataforma.js",
+   "contrato_guardado": "contratos/guardado-proyecto.schema.json",
+   "documentacion": "docs/integracion-plataforma.md",
+   "servidor_referencia": "herramientas/servidor_plataforma.py"
   }
  },
  "lecciones": {
@@ -843,7 +877,7 @@ window.INV_DATOS = {
   ]
  },
  "rubricas": {
-  "version": "2.0.0",
+  "version": "2.6.0",
   "descripcion": "Rúbricas por fase. Cuatro niveles de desempeño; cada criterio dice qué observar y qué evidencia de telemetría lo respalda.",
   "niveles": [
    {
@@ -875,23 +909,23 @@ window.INV_DATOS = {
      {
       "id": "M-C1",
       "nombre": "Área de cultivo",
-      "evidencia": "matematicas_intento (problema = area)",
+      "evidencia": "matematicas_intento (problema = area, tipo_error) + explicacion_registrada (M-C1)",
       "descriptores": [
        "No llega al resultado.",
-       "Llega al resultado en cm² pero no lo convierte a m².",
-       "Calcula el área en m² con hasta 3 intentos.",
-       "Calcula el área en m² al primer intento y explica la conversión."
+       "Llega a un resultado con errores de unidades o de interpretación que no corrige (por ejemplo, deja el área en cm²).",
+       "Calcula el área en m²; si se equivocó, fue en el cálculo o en la captura, y lo corrigió.",
+       "Calcula el área en m² y explica con sus palabras por qué se divide entre 10 000 al pasar de cm² a m²."
       ]
      },
      {
       "id": "M-C2",
       "nombre": "Litros y tiempo de riego",
-      "evidencia": "matematicas_intento (problema = litros / tiempo)",
+      "evidencia": "matematicas_intento (problema = litros / tiempo, tipo_error) + explicacion_registrada (M-C2)",
       "descriptores": [
        "No relaciona lámina, área y caudal.",
-       "Calcula los litros pero no el tiempo.",
-       "Calcula litros y tiempo con hasta 3 intentos.",
-       "Calcula ambos al primer intento con las unidades correctas."
+       "Calcula los litros pero no el tiempo, o confunde horas, minutos y segundos.",
+       "Calcula litros y tiempo; los errores que tuvo fueron de cálculo o de captura y los corrigió.",
+       "Calcula ambos y explica las unidades: L/m² × m² = L y L ÷ (L/h) = h."
       ]
      }
     ]
@@ -919,7 +953,7 @@ window.INV_DATOS = {
      {
       "id": "S-C2",
       "nombre": "Balance N-P-K",
-      "evidencia": "ciencia_intento",
+      "evidencia": "ciencia_intento + explicacion_registrada (S-C2)",
       "descriptores": [
        "No identifica qué nutriente falta.",
        "Corrige un nutriente y descuida otro.",
@@ -994,12 +1028,12 @@ window.INV_DATOS = {
      {
       "id": "T-C2",
       "nombre": "Validación en simulación",
-      "evidencia": "programa_ejecutado (resultado)",
+      "evidencia": "programa_ejecutado (resultado) + experimento_registrado (hipótesis y conclusión)",
       "descriptores": [
        "La planta muere o el tanque se vacía.",
        "La planta vive pero pasa mucho tiempo fuera de rango.",
        "Aprueba en la maqueta: salud ≥ 70 %, humedad en rango ≥ 70 % del tiempo, bidón sin vaciarse.",
-       "Aprueba gastando menos agua que el programa de ejemplo."
+       "Aprueba y su conclusión compara el resultado con su hipótesis (y con otro intento) para explicar por qué funcionó."
       ]
      }
     ]
@@ -1015,27 +1049,90 @@ window.INV_DATOS = {
      {
       "id": "A-C1",
       "nombre": "Diseño bioclimático",
-      "evidencia": "diseno_entregado (t_max, t_min)",
+      "evidencia": "experimento_registrado (A) + explicacion_registrada (A-C1)",
       "descriptores": [
        "El clima simulado sale del rango.",
        "Solo controla el calor o solo el frío.",
-       "Mantiene 10–32 °C en el día simulado.",
-       "Mantiene el rango y explica el efecto de cada decisión."
+       "Mantiene 10–32 °C en el día de prueba.",
+       "Mantiene el rango y explica el efecto de cada decisión con lo que observó en sus experimentos."
       ]
      },
      {
       "id": "A-C2",
-      "nombre": "Ficha y justificación",
-      "evidencia": "diseno_entregado (justificacion_caracteres)",
+      "nombre": "Justificación de las decisiones",
+      "evidencia": "explicacion_registrada (A-C1, A-C2, A-C4) — la revisa el docente; el largo no cuenta",
       "descriptores": [
        "Sin justificación.",
-       "Justificación de menos de 80 caracteres.",
-       "Justifica orientación, ventilación y materiales.",
-       "Relaciona cada decisión con una de las cinco áreas STEAM."
+       "Describe sus decisiones sin explicar por qué.",
+       "Explica cada decisión (ventilación, protección, materiales) con su efecto esperado.",
+       "Relaciona cada decisión con el resultado de sus experimentos y con una de las cinco áreas STEAM."
+      ]
+     },
+     {
+      "id": "A-C3",
+      "nombre": "Comparación de diseños",
+      "evidencia": "comparacion_registrada (A) + dos experimento_registrado",
+      "descriptores": [
+       "No compara diseños.",
+       "Corre dos diseños pero no dice qué cambió.",
+       "Compara dos diseños y señala qué cambió y qué resultó distinto.",
+       "Explica por qué uno funcionó mejor con conceptos (radiación, ventilación, inercia térmica)."
+      ]
+     },
+     {
+      "id": "A-C4",
+      "nombre": "Intención estética y funcional",
+      "evidencia": "explicacion_registrada (A-C4) + color de macetas, adornos y ficha",
+      "descriptores": [
+       "No toma decisiones estéticas.",
+       "Elige colores o adornos sin explicar para qué.",
+       "Explica para qué y para quién eligió colores, forma y adornos.",
+       "Une la intención estética con la función (por ejemplo, color claro para no calentar la maceta) y la muestra en la ficha."
+      ]
+     }
+    ],
+    "evidencias_arte_diseno": [
+     "Decisiones de diseño explicadas (ventilación, protección, materiales, estética)",
+     "Experimentos del día de prueba con hipótesis y conclusión",
+     "Comparación de al menos dos diseños",
+     "Ficha de entrega con colores, adornos y materiales elegidos"
+    ]
+   },
+   {
+    "id": "RUB-X",
+    "fase": "X",
+    "nombre": "Transversal",
+    "objetivos": [],
+    "criterios": [
+     {
+      "id": "X-REL",
+      "nombre": "Relación decisión → explicación → resultado",
+      "evidencia": "experimentos, comparaciones y explicaciones (cuaderno de experimentos)",
+      "descriptores": [
+       "Decide sin explicar o sin mirar el resultado.",
+       "Explica, pero la explicación no corresponde a lo que pasó.",
+       "Explica cada decisión y la conecta con el resultado observado.",
+       "Usa el resultado para corregir su decisión y lo explica con conceptos (unidades, ley del mínimo, balance de calor)."
+      ]
+     },
+     {
+      "id": "X-APR",
+      "nombre": "Lecciones aprendidas",
+      "evidencia": "leccion_registrada + revisión del docente",
+      "descriptores": [
+       "No registra aprendizajes.",
+       "Registra lo que pasó sin decir qué aprendió.",
+       "Dice qué aprendió de un error o experimento.",
+       "Dice cómo aplicaría lo aprendido en otro proyecto."
       ]
      }
     ]
    }
+  ],
+  "principios": [
+   "El número de intentos no decide el nivel: se miran el tipo de error (cálculo, unidades, interpretación, interfaz) y la explicación. Acertar a la primera no prueba por sí solo mayor comprensión.",
+   "El largo de un texto no es evidencia de calidad: las explicaciones las valora el docente con el descriptor.",
+   "Cada experimento se evalúa junto con su hipótesis, su configuración y su conclusión."
   ]
  },
  "telemetria": {
@@ -1081,7 +1178,13 @@ window.INV_DATOS = {
      "cosecha_realizada",
      "planta_perdida",
      "riego_aplicado",
-     "error"
+     "error",
+     "plc_prueba",
+     "explicacion_registrada",
+     "experimento_registrado",
+     "comparacion_registrada",
+     "leccion_registrada",
+     "entrega_enviada"
     ]
    },
    "ts": {
@@ -1135,13 +1238,16 @@ window.INV_DATOS = {
        ],
        "properties": {
         "version": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 20
         },
         "motor": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 60
         },
         "pantalla": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 20
         }
        }
       }
@@ -1176,7 +1282,8 @@ window.INV_DATOS = {
          ]
         },
         "duracion_s": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0
         }
        }
       }
@@ -1199,7 +1306,8 @@ window.INV_DATOS = {
        ],
        "properties": {
         "modulo": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 10
         }
        }
       }
@@ -1225,13 +1333,17 @@ window.INV_DATOS = {
        ],
        "properties": {
         "modulo": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 10
         },
         "pregunta": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 20
         },
         "respuesta": {
-         "type": "integer"
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 9
         },
         "correcta": {
          "type": "boolean"
@@ -1275,16 +1387,34 @@ window.INV_DATOS = {
          ]
         },
         "esperado": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0
         },
         "unidad": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 10
         },
         "correcto": {
          "type": "boolean"
         },
         "intento": {
-         "type": "integer"
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 1000
+        },
+        "tipo_error": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "enum": [
+          null,
+          "calculo",
+          "unidades",
+          "interpretacion",
+          "interfaz"
+         ],
+         "description": "v2.6: tipo de error cuando la respuesta no es correcta; los de interfaz no cuentan como intento."
         }
        }
       }
@@ -1321,23 +1451,33 @@ window.INV_DATOS = {
           "N",
           "P",
           "K",
-          "cultivo"
+          "cultivo",
+          "fertilizante"
          ]
         },
         "cultivo": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 30
         },
         "ph": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0,
+         "maximum": 14
         },
         "n": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0,
+         "maximum": 200
         },
         "p": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0,
+         "maximum": 200
         },
         "k": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0,
+         "maximum": 200
         },
         "ph_en_rango": {
          "type": "boolean"
@@ -1368,19 +1508,24 @@ window.INV_DATOS = {
        ],
        "properties": {
         "paso": {
-         "type": "integer"
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 8
         },
         "piezas": {
          "type": "array",
          "items": {
-          "type": "string"
-         }
+          "type": "string",
+          "maxLength": 40
+         },
+         "maxItems": 20
         },
         "orden_correcto": {
          "type": "boolean"
         },
         "costo": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0
         }
        }
       }
@@ -1403,7 +1548,8 @@ window.INV_DATOS = {
        ],
        "properties": {
         "pieza": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 40
         }
        }
       }
@@ -1431,11 +1577,15 @@ window.INV_DATOS = {
         "bloques": {
          "type": "array",
          "items": {
-          "type": "string"
-         }
+          "type": "string",
+          "maxLength": 200
+         },
+         "maxItems": 50
         },
         "dias": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0,
+         "maximum": 30
         },
         "aprobado": {
          "type": "boolean"
@@ -1448,7 +1598,38 @@ window.INV_DATOS = {
           "lamina_mm",
           "tiempo_en_rango",
           "tanque_vacio"
-         ]
+         ],
+         "properties": {
+          "salud": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 100
+          },
+          "agua_L": {
+           "type": "number",
+           "minimum": 0
+          },
+          "lamina_mm": {
+           "type": "number",
+           "minimum": 0
+          },
+          "tiempo_en_rango": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 100
+          },
+          "tanque_vacio": {
+           "type": "boolean"
+          },
+          "condensacion_L": {
+           "type": "number",
+           "minimum": 0
+          },
+          "drenaje_L": {
+           "type": "number",
+           "minimum": 0
+          }
+         }
         }
        }
       }
@@ -1476,7 +1657,48 @@ window.INV_DATOS = {
         "t_max",
         "t_min",
         "aprobado"
-       ]
+       ],
+       "properties": {
+        "orientacion": {
+         "type": "string",
+         "maxLength": 30
+        },
+        "cubierta": {
+         "type": "string",
+         "maxLength": 30
+        },
+        "ventilacion_pct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "sombra": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "color": {
+         "type": "string",
+         "maxLength": 30
+        },
+        "justificacion_caracteres": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "t_max": {
+         "type": "number",
+         "minimum": -50,
+         "maximum": 90
+        },
+        "t_min": {
+         "type": "number",
+         "minimum": -50,
+         "maximum": 90
+        },
+        "aprobado": {
+         "type": "boolean"
+        }
+       }
       }
      }
     }
@@ -1498,10 +1720,13 @@ window.INV_DATOS = {
        ],
        "properties": {
         "maceta": {
-         "type": "integer"
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 8
         },
         "cultivo": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 30
         },
         "mutante": {
          "type": "boolean"
@@ -1530,13 +1755,18 @@ window.INV_DATOS = {
        ],
        "properties": {
         "maceta": {
-         "type": "integer"
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 8
         },
         "cultivo": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 30
         },
         "salud": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
         },
         "destino": {
          "enum": [
@@ -1569,13 +1799,17 @@ window.INV_DATOS = {
        ],
        "properties": {
         "maceta": {
-         "type": "integer"
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 8
         },
         "cultivo": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 30
         },
         "causa": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 30
         }
        }
       }
@@ -1601,13 +1835,19 @@ window.INV_DATOS = {
        ],
        "properties": {
         "maceta": {
-         "type": "integer"
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 8
         },
         "litros": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0,
+         "maximum": 500
         },
         "lamina_mm": {
-         "type": "number"
+         "type": "number",
+         "minimum": 0,
+         "maximum": 2000
         },
         "metodo": {
          "enum": [
@@ -1638,10 +1878,237 @@ window.INV_DATOS = {
        ],
        "properties": {
         "mensaje": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 200
         },
         "origen": {
-         "type": "string"
+         "type": "string",
+         "maxLength": 120
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "if": {
+     "properties": {
+      "tipo": {
+       "const": "plc_prueba"
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "datos": {
+       "required": [
+        "paso",
+        "pruebas_ok",
+        "pruebas_total",
+        "aprobado"
+       ],
+       "properties": {
+        "paso": {
+         "type": "integer",
+         "minimum": 3,
+         "maximum": 5
+        },
+        "pruebas_ok": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 20
+        },
+        "pruebas_total": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 20
+        },
+        "aprobado": {
+         "type": "boolean"
+        },
+        "peldanos": {
+         "type": "array",
+         "maxItems": 10,
+         "items": {
+          "type": "string",
+          "maxLength": 200
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "if": {
+     "properties": {
+      "tipo": {
+       "const": "explicacion_registrada"
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "datos": {
+       "required": [
+        "criterio",
+        "caracteres"
+       ],
+       "properties": {
+        "criterio": {
+         "type": "string",
+         "maxLength": 10
+        },
+        "clave": {
+         "type": "string",
+         "maxLength": 30
+        },
+        "caracteres": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 3000
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "if": {
+     "properties": {
+      "tipo": {
+       "const": "experimento_registrado"
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "datos": {
+       "required": [
+        "fase",
+        "numero",
+        "con_hipotesis",
+        "aprobado"
+       ],
+       "properties": {
+        "fase": {
+         "enum": [
+          "T",
+          "A"
+         ]
+        },
+        "numero": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "con_hipotesis": {
+         "type": "boolean"
+        },
+        "aprobado": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "if": {
+     "properties": {
+      "tipo": {
+       "const": "comparacion_registrada"
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "datos": {
+       "required": [
+        "fase",
+        "caracteres"
+       ],
+       "properties": {
+        "fase": {
+         "enum": [
+          "T",
+          "A"
+         ]
+        },
+        "caracteres": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 3000
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "if": {
+     "properties": {
+      "tipo": {
+       "const": "leccion_registrada"
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "datos": {
+       "required": [
+        "origen"
+       ],
+       "properties": {
+        "origen": {
+         "enum": [
+          "manual",
+          "exp",
+          "bit"
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "if": {
+     "properties": {
+      "tipo": {
+       "const": "entrega_enviada"
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "datos": {
+       "required": [
+        "fase",
+        "version",
+        "hash",
+        "confirmada"
+       ],
+       "properties": {
+        "fase": {
+         "enum": [
+          "M",
+          "S",
+          "E",
+          "T",
+          "A",
+          "avance"
+         ]
+        },
+        "version": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "hash": {
+         "type": "string",
+         "maxLength": 64
+        },
+        "confirmada": {
+         "type": "boolean"
         }
        }
       }

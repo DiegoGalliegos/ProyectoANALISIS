@@ -53,9 +53,9 @@ function generarPedidos() {
   const P = CONFIG.pedidos, d = diaActual(), max = d <= 3 ? 1 : d <= 7 ? 2 : 3;
   const posibles = Object.keys(CONFIG.cultivos).filter((k) => desbloqueada(k) && (CONFIG.cultivos[k].luz !== "sombra" || tiene("sombra")));   // solo plantas desbloqueadas; sin malla sombra, nada que pida sombra
   while (juego.contratos.length < max) {
-    const tipo = posibles[Math.floor(Math.random() * posibles.length)], c = CONFIG.cultivos[tipo];
-    const cantidad = 1 + Math.floor(Math.random() * Math.min(3, 1 + Math.floor(d / 4)));
-    const lista = c.categoria === "flores" ? P.clientesFlores : P.clientes, cliente = lista[Math.floor(Math.random() * lista.length)];
+    const tipo = posibles[Math.floor(azar() * posibles.length)], c = CONFIG.cultivos[tipo];
+    const cantidad = 1 + Math.floor(azar() * Math.min(3, 1 + Math.floor(d / 4)));
+    const lista = c.categoria === "flores" ? P.clientesFlores : P.clientes, cliente = lista[Math.floor(azar() * lista.length)];
     const plazo = Math.ceil(c.horas * 1.7 + 12 * cantidad + 24);                       // horas de juego para cumplir
     const recompensa = Math.round(cantidad * c.venta * P.premio * (0.8 + juego.reputacion / 250) * (1 + ef("pedidos") + bonoAtractivo()) / 5) * 5;   // Paso 2: oficina y decoración
     juego.contratos.push({ id: ++juego.idPedido, cliente, tipo, cantidad, entregadas: 0, vence: juego.hora + plazo, recompensa, avisado: false });
@@ -119,7 +119,7 @@ function aspersores(horas) {
     if (s.humedad >= R.ideal[0] + 2) return;
     const sube = Math.min(A.porHora * horas, meta - s.humedad), litros = sube * L;
     if (sube <= 0 || juego.agua < litros) return;
-    juego.agua -= litros; s.humedad += sube; juego.stats.litros += litros; p.horasSinAgua = 0; giroAspersor[i] = 1.5;
+    juego.agua -= litros; s.humedad += sube; s.entradaL = (s.entradaL || 0) + litros; juego.stats.litros += litros; p.horasSinAgua = 0; giroAspersor[i] = 1.5;
   });
 }
 // Modelos 3D: paneles solares detrás del invernadero, un aspersor por maceta y luces LED de cultivo bajo el techo

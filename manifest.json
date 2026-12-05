@@ -1,7 +1,7 @@
 {
   "slug": "invernadero-tycoon-steam",
   "nombre": "Invernadero Tycoon 3D · STEAM",
-  "version": "2.2.0",
+  "version": "2.6.0",
   "descripcion": "Juego 3D tipo tycoon con un apartado STEAM aparte: el estudiante juega libremente y, cuando quiere, recorre cinco fases (calcular, preparar el suelo, construir, programar con bloques y diseñar) que dan ventajas dentro del juego.",
   "idioma": "es",
   "niveles": [
@@ -154,7 +154,9 @@
   "parametros_url": {
     "alumno": "Identificador del estudiante que se copia en cada evento de telemetría (?alumno=ID).",
     "profesor": "Modo profesor de solo lectura: ?profesor=1&alumno=ID abre la partida guardada de ese alumno y su reporte.",
-    "calidad": "Calidad gráfica: ?calidad=baja o ?calidad=alta."
+    "calidad": "Calidad gráfica: ?calidad=baja o ?calidad=alta.",
+    "semilla": "Semilla del azar de la simulación (?semilla=1234) para repetir un experimento.",
+    "pruebas": "Corre las pruebas automáticas de la simulación (?pruebas=1); no guarda nada."
   },
   "contrato": {
     "lecciones": "lecciones.json",
@@ -163,7 +165,7 @@
     "telemetria": "telemetry.schema.json"
   },
   "pendiente": [
-    "Servidor para reunir las partidas del grupo"
+    "Implementar en la plataforma real las rutas de docs/integracion-plataforma.md con su base de datos y su inicio de sesión"
   ],
   "fuentes_tipograficas": {
     "familias": [
@@ -191,8 +193,13 @@
     "js/mercado.js",
     "js/telemetria.js",
     "js/banco.js",
+    "js/plc.js",
+    "js/tablero.js",
     "js/steam.js",
+    "js/evidencias.js",
     "js/guardado.js",
+    "js/plataforma.js",
+    "js/pruebas.js",
     "js/app.js"
   ],
   "fases_opcionales": "Las fases STEAM no bloquean el juego; se desbloquean en orden solo dentro del apartado STEAM.",
@@ -206,7 +213,15 @@
       "telemetría (últimos 400 eventos)"
     ],
     "por_alumno": true,
-    "exportar_importar": "archivo .json"
+    "exportar_importar": "archivo .json",
+    "seguro": [
+      "nunca borra una partida que falla",
+      "copia de respaldo antes de importar o reemplazar",
+      "validación completa antes de reconstruir",
+      "límite de 3 MB en importaciones",
+      "sin mezcla de identidades entre alumnos",
+      "aviso persistente si no se puede guardar"
+    ]
   },
   "simulacion": {
     "suelo": "infiltración tipo Horton, charco, capacidad de campo 85 %, drenaje y lixiviación de N y K",
@@ -233,5 +248,24 @@
       "imprimir/PDF",
       ".html"
     ]
+  },
+  "retos_extra": {
+    "plc": "Tu primer programa en 5 pasos: lógica de escalera con marcha, paro, enclavamiento, piloto, emergencia y pruebas automáticas",
+    "tablero": "Tablero de control tipo homelab: riel DIN, potencia, corriente, respaldo, 8 pruebas eléctricas, vista 3D y galería del grupo"
+  },
+  "coherencia_simulacion": {
+    "compartido": [
+      "FIS_COMUN (ecuaciones físicas)",
+      "INV.riego (bomba y protección)",
+      "ciclo de control de 10 s"
+    ],
+    "proteccion": "2 esperas de 30 min y bloqueo a la 3.ª falla; rearme manual",
+    "pruebas": 10
+  },
+  "plataforma": {
+    "config": "config/plataforma.js",
+    "contrato_guardado": "contratos/guardado-proyecto.schema.json",
+    "documentacion": "docs/integracion-plataforma.md",
+    "servidor_referencia": "herramientas/servidor_plataforma.py"
   }
 }

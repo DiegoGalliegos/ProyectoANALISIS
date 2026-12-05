@@ -13,13 +13,13 @@
 | Campo | Valor | Evidencia |
 |---|---|---|
 | Nombre | Invernadero automatizado STEAM; producto digital principal: «Invernadero Tycoon 3D» | Prompts del equipo y título del juego |
-| Versión final al corte | Invernadero Tycoon 3D · STEAM 2.2.0 (manifest.json); artifact Tycoon v27, «Dinero inicial $200» (2026-12-01 13:24) | manifest.json e historial de publicaciones |
-| Periodo cubierto | 2026-10-26 a 2026-12-01 (37 días de calendario: 10 con actividad registrada, 21 con trabajo estimado y 6 de descanso) | Registro de la sesión; días estimados según el equipo |
+| Versión final al corte | Invernadero Tycoon 3D · STEAM 2.6.0 (manifest.json); artifact Tycoon v31, «Evidencias, evaluación y plataforma» (2026-12-03 18:46) | manifest.json e historial de publicaciones |
+| Periodo cubierto | 2026-10-26 a 2026-12-03 (39 días de calendario: 12 con actividad registrada, 21 con trabajo estimado y 6 de descanso) | Registro de la sesión; días estimados según el equipo |
 | Equipo | QUIÑONES GUTIERREZ, HERNANDEZ SARDINA, PEREZ GALLEGOS, RODRIGUEZ MATA (solo apellidos); roles en la sección 3 | Prompt de créditos del 2026-11-03; roles asignados por el equipo el 2026-12-01 |
 | Docente o asesor | Sin evidencia registrada | — |
 | Institución | Sin evidencia registrada | — |
 | Repositorio | No existe; la carpeta del proyecto no es un repositorio Git | Verificado el 2026-11-10 |
-| Sitio publicado | Artifact privado en claude.ai (6 artifacts; el Tycoon tiene 27 versiones). Si se compartió con alguien: Sin evidencia registrada | Resultados de publicación |
+| Sitio publicado | Artifact privado en claude.ai (6 artifacts; el Tycoon tiene 31 versiones). Si se compartió con alguien: Sin evidencia registrada | Resultados de publicación |
 | Commits | 0 (sin control de versiones) | — |
 | Archivos del proyecto | 51 archivos del juego fuera de docs/ (index.html, 19 módulos en js/, css, vendor/, contratos .json, Arduino y portada); 82 con la documentación | Listado del 2026-12-01 |
 | Líneas del juego principal | 7 345 líneas entre index.html, css/juego.css y los 19 módulos de js/ (datos.js es generado: 1 924) | Conteo del 2026-12-01 |
@@ -268,6 +268,16 @@ Todos los prompts salieron de una sola cuenta; el responsable de cada uno sigue 
 | 11-30 12:22 | RODRIGUEZ MATA | Resumido: las dos listas de pendientes otra vez. Literal: «algunas cosas ya las hiciste lo que no haz hecho hazlo» | v26 (12:40): reporte, modo profesor, exportar e importar, 3D interactivo |
 | 12-01 13:23 | PEREZ GALLEGOS | Literal: «solo regresa el dinero al dinero inicial y ya» | v27 (13:24): $200 |
 | 12-01 13:25 | RODRIGUEZ MATA | Resumido: actualizar la bitácora con todo y asignar lo que hizo cada integrante | Esta actualización |
+| 12-01 13:39 / 13:40 | Los cuatro | Resumido: agregar lo que cada integrante hizo en los días sin registro | 21 días «ESTIMADA», reconstruidos de memoria |
+| 12-02 12:35 | RODRIGUEZ MATA y HERNANDEZ SARDINA | Resumido: «Usar la esencia de estos proyectos» con dos reels de Instagram (tutorial de PLC y homelab) | Pregunta de alcance; el equipo eligió «Ambos» → v28 (12:44) |
+| 12-02 12:46 | PEREZ GALLEGOS | Literal: «en que se basa basa en lo de los videos el programa» | Explicación: la IA solo pudo leer el texto de los reels, no ver los videos |
+| 12-02 12:49 | PEREZ GALLEGOS | Literal: «es que me meto a la app y no me aparece lo que tu me dijiste que agregaste» | Se verificó la v28 publicada; causa probable: caché del navegador o buscarlo fuera de STEAM |
+| 12-02 12:51 | RODRIGUEZ MATA | Resumido: revisión de código con 15 hallazgos (guardado, app, banco y telemetría) | v29 (12:58) |
+| 12-02 12:59 | RODRIGUEZ MATA | Literal: «Sí, actualízala» | Actualización de la bitácora (día 38) |
+| 12-02 22:18 | QUIÑONES GUTIERREZ | Resumido: revisión de coherencia de la simulación con 10 hallazgos (maqueta vs. juego) | v30 (22:29) |
+| 12-03 18:18 | RODRIGUEZ MATA | Literal: «Sí, agrégalo» | Actualización de la bitácora (día 39, coherencia) |
+| 12-03 18:26 | RODRIGUEZ MATA (con las áreas de los cuatro) | Resumido: integración con la plataforma STEAM y evaluación y gestión del conocimiento, 20 puntos («conviene ampliarla, no reemplazarla») | v31 (18:46) |
+| 12-03 18:47 | RODRIGUEZ MATA | Literal: «Sí, agrégalo» | Esta actualización (día 39) |
 
 ### Cómo escribir buenos prompts para este proyecto (basado en lo que funcionó aquí)
 
@@ -294,6 +304,15 @@ Todos los diseños visuales los generó la IA. No se recibieron mockups, paletas
 | Botón «STEAM» en la barra inferior, con fases, lecciones, reporte y registro | IA; revisión de RODRIGUEZ MATA y HERNANDEZ SARDINA | Fases que bloqueaban el juego (v21) | v22 sin bloqueo; v23 sin que lo tape el diario; v26 con pestaña de reporte |
 | Tanque translúcido con agua que refracta y ondas; gotas bajo el techo | IA; revisión de HERNANDEZ SARDINA | Tanque opaco con visor (hasta la v23) | v24 |
 | Repetición 3D de las pruebas sobre la maceta 1 | IA; revisión de RODRIGUEZ MATA | Solo texto y gráfica | v26 |
+| Reto PLC: maceta en 2-D, botones tipo industrial (marcha, paro, hongo de emergencia), focos y editor de escalera | IA a partir del tutorial de PLC; revisión de RODRIGUEZ MATA y HERNANDEZ SARDINA | Banda transportadora del video | v28 |
+| Tablero tipo homelab: riel DIN con módulos de colores, gabinete 3D con luz piloto y galería del grupo | IA a partir del reel de homelab; revisión de HERNANDEZ SARDINA | Rack de servidores del video | v28 |
+| Aviso persistente amarillo cuando no se puede guardar o recuperar | IA; revisión de RODRIGUEZ MATA | Mensaje solo en la consola | v29 |
+| Panel de pruebas automáticas (?pruebas=1) con ✓ / ✗ y el detalle de cada prueba | IA; revisión de PEREZ GALLEGOS y HERNANDEZ SARDINA | Pruebas solo a mano | v30 |
+| Aviso de riego bloqueado y botón «🔧 Rearmar riego» en la fase T | IA; revisión de RODRIGUEZ MATA | Sin bloqueo | v30 |
+| Píldora de sincronización y diálogo de conflicto («seguir con esta» / «usar la de la nube») | IA; revisión de RODRIGUEZ MATA y HERNANDEZ SARDINA | Sobrescribir sin avisar | v31 |
+| Cuaderno de experimentos con hipótesis antes de probar y tabla para comparar dos experimentos | IA; revisión de HERNANDEZ SARDINA y QUIÑONES GUTIERREZ | Solo el último resultado | v31 |
+| Pestañas «Aprendizajes» (lecciones aprendidas) y «Evaluar» (solo docente, por criterio de la rúbrica) | IA; revisión de HERNANDEZ SARDINA y PEREZ GALLEGOS | Calificación solo por intentos | v31 |
+| Tabla «Mis entregas» en el reporte, con versión, hash y estado del recibo | IA; revisión de RODRIGUEZ MATA | Sin historial de entregas | v31 |
 
 ## 7. Decisiones técnicas y de gestión (ADR)
 
@@ -315,10 +334,25 @@ Todos los diseños visuales los generó la IA. No se recibieron mockups, paletas
 | 14 | Crecimiento | Acumulador simple o fotosíntesis | Fotosíntesis calibrada con el clima del año | El paso 5.1 pedía fotosíntesis sin romper la economía | Prueba de 9 cultivos: 1.02 veces el ritmo anterior | QUIÑONES GUTIERREZ | 11-11 |
 | 15 | Guardado | Una sola partida o una por alumno | Una por alumno (?alumno=ID) y archivo .json | Varios alumnos por computadora y revisión del profesor | Modo profesor de solo lectura | RODRIGUEZ MATA | 11-30 |
 | 16 | Dinero inicial | $20 000 000 000 000 (valor de prueba) o $200 | $200 | «regresa el dinero al dinero inicial» | Vuelve el reto económico | PEREZ GALLEGOS | 12-01 |
+| 17 | Qué tomar de los reels | Reto PLC, tablero homelab o ambos | Ambos | Elección del equipo | Pestañas «🔌 PLC» y «🗄 Tablero» en STEAM | Los cuatro | 12-02 |
+| 18 | Partida que falla al abrirse | Borrarla o conservarla | Conservarla con copia de respaldo y aviso | Hallazgo 1 de la revisión de código | Nunca se pierde la evidencia del alumno | RODRIGUEZ MATA | 12-02 |
+| 19 | Archivo de otro alumno | Cargarlo en mi espacio o en el suyo | En el espacio y con la identidad de ese alumno | Hallazgo 13 de la revisión | La evidencia no se mezcla | RODRIGUEZ MATA | 12-02 |
+| 21 | Física de la maqueta y del juego | Cada una con sus fórmulas o funciones compartidas | Compartidas en FIS_COMUN; las diferencias de tamaño, maceta, caudal, suelo y clima se documentan | Hallazgos 1 a 3 de la revisión de coherencia | Un cambio en una ecuación cambia en los dos lados | QUIÑONES GUTIERREZ | 12-02 |
+| 22 | Ciclo del programa en el juego | Cada 15 min con cantidad fija o cada 10 s a caudal real | Cada 10 s con la misma bomba (INV.riego) | Hallazgo 5: misma equivalencia temporal que la maqueta | 360 ciclos con 0 diferencias de decisión | RODRIGUEZ MATA | 12-02 |
+| 23 | Falla persistente de la bomba | Volver a intentar en el siguiente ciclo, esperar o bloquear | 2 esperas de 30 min y bloqueo a la 3.ª falla, con rearme manual | Hallazgo 10: un sensor descompuesto no debe regar sin fin | Igual en maqueta, juego, bloques y invernadero.ino | RODRIGUEZ MATA | 12-02 |
+| 24 | Azar de la simulación | Math.random o generador con semilla | Generador con semilla guardada (?semilla=N) | Hallazgo 9: comparar experimentos | La misma semilla repite el experimento | PEREZ GALLEGOS | 12-02 |
+| 25 | Identidad del alumno y permisos del docente | ?alumno=ID y ?profesor=1 en la dirección, o sesión de la plataforma | La identidad sale de la sesión; el servidor decide qué docente ve a qué alumno | La dirección no prueba quién es nadie | Sin plataforma, modo local como antes; con plataforma, 403 si no está autorizado | RODRIGUEZ MATA | 12-03 |
+| 26 | Dónde vive la partida | Solo en el navegador o copia central | Copia local como respaldo y sincronización con revisión (If-Match) | Seguir en otro equipo sin pisar trabajo | Un 409 abre la pregunta al alumno | RODRIGUEZ MATA | 12-03 |
+| 27 | Conflicto entre dos copias | Gana la más nueva o se pregunta | Pregunta al alumno; la otra copia queda de respaldo y las evidencias se juntan por id | No perder experimentos ni entregas | Las dos copias aportan evidencias | RODRIGUEZ MATA | 12-03 |
+| 28 | Envíos sin conexión | Reintentar a mano o cola | Cola persistente con clave de idempotencia y reintentos de 2 a 300 s | Un reintento no duplica | Sobrevive al cierre del navegador y al reinicio del servidor | RODRIGUEZ MATA | 12-03 |
+| 29 | Entregas | Guardar el último estado o versiones | Versiones inmutables con hash SHA-256 y recibo del servidor | El docente abre exactamente lo entregado | «Confirmada» solo si el hash coincide | RODRIGUEZ MATA | 12-03 |
+| 30 | Evaluación | Por intentos y largo del texto, o por evidencia | Por criterios con evidencia; 80 caracteres ya no aprueban; sin descriptores por número de intentos | Evaluar el razonamiento, no la insistencia | Rúbricas 2.6 con A-C3, A-C4 y RUB-X | PEREZ GALLEGOS y HERNANDEZ SARDINA | 12-03 |
+| 31 | Errores en la fase M | Todo error cuenta igual o por clase | Clases: interfaz (no cuenta), unidades, interpretación y cálculo | Retroalimentar según el tipo de error | Evento con tipo_error en la telemetría | PEREZ GALLEGOS | 12-03 |
+| 20 | Validación de telemetría | Solo campos o tipos y rangos | Tipos, rangos, largos y objetos anidados | Hallazgo 15 de la revisión | Salieron 2 fallas viejas: «fertilizante» y el evento del reto PLC (nuevo tipo plc_prueba) | RODRIGUEZ MATA y QUIÑONES GUTIERREZ | 12-02 |
 
 ## 8. Avance día por día
 
-Semana 1 = 2026-10-26 a 2026-11-01; semana 2 = 2026-11-02 a 2026-11-08; semana 3 = 2026-11-09 a 2026-11-15; semana 4 = 2026-11-16 a 2026-11-22; semana 5 = 2026-11-23 a 2026-11-29; semana 6 = 2026-11-30 a 2026-12-01 (corte). No se agruparon fechas: cada fecha es un día de bitácora.
+Semana 1 = 2026-10-26 a 2026-11-01; semana 2 = 2026-11-02 a 2026-11-08; semana 3 = 2026-11-09 a 2026-11-15; semana 4 = 2026-11-16 a 2026-11-22; semana 5 = 2026-11-23 a 2026-11-29; semana 6 = 2026-11-30 a 2026-12-03 (corte). No se agruparon fechas: cada fecha es un día de bitácora.
 
 ### Día 1 · lunes 26 de octubre de 2026 (2026-10-26) · Semana 1, día 1
 
@@ -868,7 +902,7 @@ Detalle: `AVANCE_DIA36.md`.
 
 ### Día 37 · martes 1 de diciembre de 2026 (2026-12-01) · Semana 6, día 2
 
-**Estado:** RECONSTRUIDA. **Versión:** Artifact Tycoon v27. **Ventana registrada:** 13:23 – (corte).
+**Estado:** RECONSTRUIDA. **Versión:** Artifact Tycoon v27. **Ventana registrada:** 13:23 – 13:40.
 
 El dinero inicial estaba en $20 000 000 000 000, un valor de prueba. Se regresó a $200, el último valor que tenía antes del cambio según el registro. Después se actualizó esta bitácora: se agregaron los días 16 (tarde) a 37 y el reparto de responsabilidades por integrante.
 
@@ -877,12 +911,128 @@ El dinero inicial estaba en $20 000 000 000 000, un valor de prueba. Se regresó
 | S6-08 | Regresar el dinero inicial a $200 | PEREZ GALLEGOS; cambio hecho con IA | Completado (v27) |
 | S6-09 | Asignar roles, áreas STEAM, rotación de PM y responsables de cada tarea | Los cuatro integrantes; coordinó RODRIGUEZ MATA | Completado |
 | S6-10 | Actualizar la bitácora general, las bitácoras diarias, el LaTeX y el PDF | RODRIGUEZ MATA; generado con IA | Completado |
+| S6-11 | Reconstruir de memoria el trabajo fuera de la sesión (21 días «ESTIMADA», 6 de descanso) | Los cuatro integrantes; redacción con IA | Completado (estimado) |
 
 **Problemas:** No se encontró en el registro quién cambió el dinero inicial a $20 000 000 000 000 ni cuándo.
 
 **Pendiente:** Compartir el enlace del juego con el grupo (el artifact es privado). Llenar los datos institucionales (sección 12).
 
 Detalle: `AVANCE_DIA37.md`.
+
+
+### Día 38 · miércoles 2 de diciembre de 2026 (2026-12-02) · Semana 6, día 3
+
+**Estado:** RECONSTRUIDA. **Versión:** Artifact Tycoon v27 → v30; versión interna 2.3.0, 2.4.0 y luego 2.5.0. **Ventana registrada:** 12:35 – 22:29.
+
+El equipo compartió dos reels de Instagram como referencia y eligió tomar las dos ideas:
+- **Tutorial de PLC** (cuenta codeplc1): «tu primer programa en 5 pasos» sobre una banda transportadora simulada. De ahí salió el reto PLC sobre el riego de una maceta en 2-D, con lógica de escalera, enclavamiento, paro, luz piloto, emergencia y pruebas automáticas.
+- **Homelab** (cuenta kshitiz.kamal): armar tu propio rack y compartirlo. De ahí salieron el tablero de control en riel DIN con cálculo de potencia y respaldo, su vista 3D y la galería del grupo.
+
+La IA solo pudo leer el texto de los reels (descripción y comentarios), no ver los videos. Así se le explicó al equipo.
+
+Después, el equipo trajo una revisión de código con 15 hallazgos y se corrigieron todos (v29):
+- la partida que falla ya no se borra;
+- copias de respaldo y validación completa de lo que se carga;
+- límite de 3 MB en importaciones y recuperación controlada;
+- la barra espaciadora no pausa al escribir;
+- «Nuevo juego» reinicia STEAM, la telemetría y el riego;
+- el 0 se acepta en los bloques;
+- aviso persistente si no se puede guardar;
+- no se mezclan identidades al importar;
+- se conserva la evidencia para evaluar;
+- la telemetría valida tipos y rangos.
+
+| Código | Tarea | Responsable | Estado |
+|---|---|---|---|
+| S6-12 | Compartir dos reels de referencia y elegir «Ambos» | RODRIGUEZ MATA y HERNANDEZ SARDINA (reels); los cuatro (elección) | Completado |
+| S6-13 | Reto PLC «Tu primer programa en 5 pasos»: escalera, simulador, 8 pruebas automáticas y traducción a Arduino | RODRIGUEZ MATA; generado con IA | Completado (v28) |
+| S6-14 | Maceta animada en 2-D (tanque, bomba, gotero, sensor, luz piloto) | HERNANDEZ SARDINA; generado con IA | Completado (v28) |
+| S6-15 | Tablero tipo homelab: 12 módulos, potencia (P = V × I), uso de la fuente, autonomía de la batería y 8 pruebas eléctricas | PEREZ GALLEGOS y QUIÑONES GUTIERREZ; generado con IA | Completado (v28) |
+| S6-16 | Gabinete 3D con luz piloto y galería del grupo (código INV1-…) | HERNANDEZ SARDINA; generado con IA | Completado (v28) |
+| S6-17 | Preguntar en qué se basa cada parte y revisar por qué no aparecía en la app | PEREZ GALLEGOS | Completado |
+| S6-18 | Revisión de código con 15 hallazgos | RODRIGUEZ MATA | Completado |
+| S6-19 | Guardado seguro: no borrar, respaldos, validación, límite de 3 MB, recuperación controlada, aviso persistente, identidades separadas | RODRIGUEZ MATA; generado con IA | Completado (v29) |
+| S6-20 | Telemetría con tipos, rangos y evento plc_prueba; conservar todos los eventos de evaluación | RODRIGUEZ MATA y QUIÑONES GUTIERREZ (rangos); generado con IA | Completado (v29) |
+| S6-21 | Espacio al escribir, «Nuevo juego» completo y el 0 en los bloques | PEREZ GALLEGOS; generado con IA | Completado (v29) |
+| S6-22 | Probar los 15 puntos en la vista previa | PEREZ GALLEGOS y HERNANDEZ SARDINA | Completado |
+| S6-23 | Actualizar la bitácora con el día 38 | RODRIGUEZ MATA; generado con IA | Completado |
+
+**Problemas:**
+- **Los reels pedían iniciar sesión** con la dirección /reels/. Se leyeron con la dirección /reel/. Solo se pudo leer el texto, no ver los videos.
+- **El riel de 10 lugares se llenaba** antes de poner lo necesario. Se cambió a 18, como un gabinete chico real.
+- **La prueba extra de 24 h de respaldo no se podía pasar** con una batería de 7 Ah. Se cambió a 9 Ah, y el controlador solar duplica la autonomía.
+- **Los diseños importados a la galería** podían traer texto con HTML. Todo se escapa antes de mostrarlo.
+- **«No me aparece» en la app.** La v28 sí estaba publicada. Las causas probables eran la caché del navegador o buscarlo fuera de STEAM. Se explicó cómo recargar y dónde está.
+- **La validación estricta encontró dos fallas viejas.** La acción «fertilizante» no estaba permitida y el reto PLC usaba un evento que no le correspondía. Se agregó «fertilizante» y el tipo nuevo plc_prueba.
+- **En las pruebas, el navegador usaba archivos viejos de caché.** Se recargaron sin caché antes de probar.
+
+**Noche (22:18 – 22:29): coherencia entre la maqueta y el juego (v30).** El equipo trajo una segunda revisión, ahora de la simulación, con 10 hallazgos:
+- **Nutrientes:** la maqueta dejaba crecer sin nutrientes (mínimo 0.1) y el juego no. Ahora los dos usan la misma respuesta.
+- **Fórmulas:** las físicas estaban copiadas en dos lugares. Ahora son una sola, `FIS_COMUN`.
+- **Riego:** en el juego, el programa revisaba cada 15 min con una cantidad fija. Ahora lee cada 10 s a caudal real, con la misma bomba que la maqueta.
+- **Estado de las bombas:** no se guardaba.
+- **Balance de agua:** no se comprobaba. Al comprobarlo se encontró que la condensación del techo se perdía.
+- **Azar:** no tenía semilla.
+- **Protección del Arduino:** volvía a encender en el siguiente ciclo tras apagarse por tiempo.
+
+Se corrigió todo. Las diferencias que quedan a propósito se documentaron, y se agregaron 10 pruebas automáticas que pasan las 10.
+
+| Código | Tarea | Responsable | Estado |
+|---|---|---|---|
+| S6-24 | Revisión de coherencia de la simulación con 10 hallazgos | QUIÑONES GUTIERREZ | Completado |
+| S6-25 | Física compartida (FIS_COMUN) y nutriente agotado = sin crecimiento en los dos modelos | QUIÑONES GUTIERREZ; generado con IA | Completado (v30) |
+| S6-26 | Programa en el juego cada 10 s con la misma bomba (INV.riego) y estado de las bombas guardado | RODRIGUEZ MATA; generado con IA | Completado (v30) |
+| S6-27 | Protección: 2 esperas de 30 min y bloqueo a la 3.ª falla; rearme en el juego, en los bloques y en invernadero.ino (botón en el pin 4 y LED de alarma) | RODRIGUEZ MATA; generado con IA | Completado (v30) |
+| S6-28 | Balance de agua: contadores de entradas, evapotranspiración y drenaje; la condensación ya no se pierde | QUIÑONES GUTIERREZ y PEREZ GALLEGOS; generado con IA | Completado (v30) |
+| S6-29 | Azar con semilla para clima, plagas, mercado, pedidos, mutaciones y fases | PEREZ GALLEGOS; generado con IA | Completado (v30) |
+| S6-30 | 10 pruebas automáticas y su panel (?pruebas=1) | PEREZ GALLEGOS y HERNANDEZ SARDINA; generado con IA | Completado: 10 de 10 |
+| S6-31 | Tabla de diferencias intencionales entre la maqueta y el juego (README) | HERNANDEZ SARDINA; generado con IA | Completado |
+
+**Problemas de la noche:**
+- **El agua de la condensación desaparecía.** Se recortaba al 100 % de humedad. Ahora entra como charco y se cuenta, y el balance cierra con un error menor a 10⁻¹² L.
+- **La misma semilla daba otro mercado.** El mercado inicial se creaba antes de fijar la semilla. Ahora la semilla se fija antes de crear el suelo y el mercado.
+- **La prueba de protección marcaba «sin bloqueo».** La prueba leía el estado después de rearmar; el bloqueo sí funcionaba. Se corrigió la prueba.
+- **La prueba de balance de la maqueta no regaba.** Empezaba húmeda. Ahora empieza seca.
+- **Un programa sin ventilación no aprueba la fase T:** la maqueta llega a 42 °C. Es a propósito: el reto pide abrir la ventana. Con ventilación aprueba con salud de 100 %.
+
+**Pendiente:** Que cada integrante pruebe su parte en su propia computadora. Compartir el juego con el grupo (el artifact es privado).
+
+Detalle: `AVANCE_DIA38.md`.
+
+### Día 39 · jueves 3 de diciembre de 2026 (2026-12-03) · Semana 6, día 4
+
+**Estado:** RECONSTRUIDA. **Versión:** Artifact Tycoon v30 → v31; versión interna 2.6.0. **Ventana registrada:** 18:18 – 18:47.
+
+El equipo pidió agregar a la bitácora la revisión de coherencia de la simulación de la noche anterior. Después trajo 20 puntos para conectar el juego con la plataforma STEAM de la escuela y para evaluar con evidencias, ampliando las rúbricas y el módulo STEAM en lugar de reemplazarlos:
+- **Plataforma:** identidad desde la sesión, guardado central con revisión, cola sin duplicados, entregas con recibo y un servidor de referencia para probar todo.
+- **Evaluación:** hipótesis antes de probar, cuaderno de experimentos, comparación de dos experimentos, explicaciones por criterio, clases de error en la fase M, lecciones aprendidas y evaluación del docente por criterio.
+
+| Código | Tarea | Responsable | Estado |
+|---|---|---|---|
+| S6-32 | Agregar a la bitácora la coherencia de la simulación (v30) y el día 39 | RODRIGUEZ MATA; generado con IA | Completado |
+| S6-33 | Cliente de la plataforma (js/plataforma.js): sesión, sincronización con If-Match, diálogo de conflicto y cola persistente | RODRIGUEZ MATA; generado con IA | Completado (v31) |
+| S6-34 | Servidor de referencia (herramientas/servidor_plataforma.py), página de acceso, contrato de guardado y docs/integracion-plataforma.md | RODRIGUEZ MATA; generado con IA | Completado (v31) |
+| S6-35 | Entregas versionadas con hash SHA-256 y recibo; tabla «Mis entregas» | RODRIGUEZ MATA; generado con IA | Completado (v31) |
+| S6-36 | Explicaciones de la fase S y criterio de relación entre áreas (RUB-X, X-REL) | QUIÑONES GUTIERREZ; generado con IA | Completado (v31) |
+| S6-37 | Clases de error en la fase M y revisión de las rúbricas (2.6, sin descriptores por intentos) | PEREZ GALLEGOS; generado con IA | Completado (v31) |
+| S6-38 | Evidencias de Arte y Diseño (A-C3 y A-C4: decisiones y prueba del diseño); pestañas «Aprendizajes» y «Evaluar»; comparación de experimentos | HERNANDEZ SARDINA; generado con IA | Completado (v31) |
+| S6-39 | Pruebas automáticas 11 a 13 y prueba de punta a punta con el servidor de referencia | PEREZ GALLEGOS y HERNANDEZ SARDINA; generado con IA | Completado: 13 de 13 |
+| S6-40 | Agregar la v31 a la bitácora | RODRIGUEZ MATA; generado con IA | Completado |
+
+**Problemas:**
+- **Un evento de la telemetría llevaba el texto equivocado.** El temporizador leía una variable que se reescribía después. Ahora el valor se guarda antes.
+- **El cuaderno no se actualizaba tras una prueba fallida.** Solo se redibujaba el resultado. Ahora se redibuja el panel completo.
+- **La hoja de entrega fallaba si faltaba una fase.** Leía datos de M o S que no existían. Ahora lo revisa, y la entrega se hace antes de completar la fase.
+- **Elegir «seguir con esta» perdía evidencias de la nube.** Ahora la copia de la nube queda de respaldo y sus evidencias se juntan.
+- **Un docente no autorizado veía la copia local de un alumno.** Con plataforma, el docente ya no abre nada del navegador; solo lo que el servidor autoriza.
+- **Al reiniciar el servidor de referencia se pierden las sesiones** (viven en memoria). La cola del juego reintenta y no pierde envíos; el servidor es solo para desarrollo.
+
+**Pendiente:**
+- Que la escuela implemente el lado del servidor en su plataforma con el contrato (docs/integracion-plataforma.md).
+- Que cada integrante pruebe su parte y corra las pruebas automáticas (?pruebas=1).
+- Compartir el juego con el grupo.
+
+Detalle: `AVANCE_DIA39.md`.
 
 ## 9. Problemas, errores y lecciones aprendidas
 
@@ -902,17 +1052,65 @@ Detalle: `AVANCE_DIA37.md`.
 | Crecimiento 40 % más rápido (11-11) | Las plantas terminaban antes | Calibración solo con días soleados | Prueba de 9 cultivos de QUIÑONES GUTIERREZ y PEREZ GALLEGOS | Calibrar con el clima de las 4 estaciones: 1.02× | Comparar siempre contra el modelo anterior |
 | Esfera junto al cimiento (11-11) | Bola de 1 m translúcida | Con 0 gotas, el motor dibuja la malla original | Captura de PEREZ GALLEGOS | Apagar la malla cuando no hay gotas (v25) | — |
 | Botón 3D sin respuesta (11-30) | No abría la repetición | `data-st-3d` no se lee con dataset.st3d | Pruebas de la IA | getAttribute (v26) | — |
+| Evidencias perdidas en un conflicto (12-03) | Al elegir la copia local desaparecían experimentos de la nube | La copia elegida reemplazaba completa a la otra | Prueba de punta a punta con dos equipos | Respaldo de la otra copia y unión por id (v31) | Prueba 12: la unión conserva evidencias |
+| Docente veía datos sin permiso (12-03) | Un docente de otro grupo veía la copia local | El juego abría lo que quedaba en el navegador | Prueba con el docente de 3C | Con plataforma solo se abre lo que autoriza el servidor (v31) | Autorizar siempre en el servidor |
+| Condensación perdida (12-02) | El balance de agua no cerraba | El agua del techo se recortaba al 100 % | Prueba de conservación | Entra como charco y se cuenta (v30) | Medir el balance con pruebas automáticas |
+| Misma semilla, otro mercado (12-02) | El experimento no se repetía | El mercado inicial se creaba antes de fijar la semilla | Prueba de semillas | Semilla antes del suelo y del mercado (v30) | Sembrar el azar primero |
+| Bomba que se reencendía (12-02) | Tras apagarse por tiempo volvía a regar | Sin bloqueo ni política de recuperación | Revisión de coherencia | Esperas de 30 min y bloqueo a la 3.ª falla (v30) | Probar con el sensor descompuesto |
+| Riel DIN insuficiente (12-02) | No cabían los módulos básicos | 10 lugares | Pruebas de la IA | 18 lugares (v28) | Probar el caso completo antes de publicar |
+| Prueba de respaldo imposible (12-02) | La prueba extra nunca pasaba | Batería de 7 Ah | Pruebas de la IA | 9 Ah y solar ×2 (v28) | Comprobar que cada reto tenga solución |
+| «No me aparece» (12-02) | El alumno no veía lo nuevo | Caché del navegador o buscar fuera de STEAM | Revisión de la versión publicada | Recarga sin caché y explicación | Decir dónde está cada cosa nueva |
+| Partida borrada al fallar (12-02) | Una excepción terminaba en borrarPartida() | Manejo de errores | Revisión de código del equipo | Respaldo y aviso; nunca se borra (v29) | Validar antes de reconstruir |
+| Eventos con datos fuera de tipo (12-02) | «fertilizante» y el evento del PLC no cumplían el esquema | Validación que solo revisaba campos | Validación estricta nueva | Esquema actualizado y tipo plc_prueba (v29) | Validar tipos y rangos siempre |
 | Dinero inicial de prueba (12-01) | Empezaba con $20 000 000 000 000 | Valor de prueba que se quedó en la configuración | Reporte de la IA el 11-11 | $200 (v27) | Revisar la configuración antes de publicar |
 | Tarjetas de Trello no creadas (10-28) | Pedía iniciar sesión | Sin sesión en el navegador de la app; extensión apagada | Mensajes de la IA | Texto para copiar a mano | Iniciar sesión antes de pedirlo |
 
 ## 10. Pruebas y calidad
 
-- **Pruebas automáticas:** no existen.
+- **Pruebas automáticas:** no existieron hasta la v30 (2026-12-02); desde entonces están en `index.html?pruebas=1` (ver abajo).
 - **Pruebas de la IA en la vista previa.** La IA probó cada versión en la vista previa del navegador integrado: 145 ejecuciones de scripts, 67 acciones de ratón o captura y 58 lotes de acciones. Sus cierres declaran lo que no probó:
   - la placa real;
   - partidas largas completas a mano;
   - el uso en celular para el simulador interactivo.
 - **Pruebas del equipo.** Los prompts de las 09:49 («I am testing…») y 11:49 («During playtesting…») del 2026-11-03 muestran pruebas de juego. Quién las hizo y en qué dispositivo: Sin evidencia registrada. La tarjeta «Probar los simuladores» (AQ) está en Completados, sin fecha.
+- **Pruebas automáticas (2026-12-03, `index.html?pruebas=1`): 13 de 13.** Las 10 de la simulación (abajo) y:
+  11. Clases de error en la fase M (un error de interfaz no cuenta como intento).
+  12. La unión de dos copias conserva las evidencias de las dos.
+  13. Validación de entregas y evidencias al cargar.
+- **Prueba de punta a punta con el servidor de referencia (2026-12-03, localhost:8770, cuentas de prueba):**
+  - Acceso correcto da 200 y contraseña incorrecta 401; la dirección no cambia la identidad.
+  - Sincronización, seguir en otro equipo y diálogo de conflicto con unión y respaldo.
+  - Reintentos sin duplicar; eventos a nombre de otro alumno rechazados.
+  - Entrega confirmada con recibo; los envíos sin conexión llegan tras reiniciar el servidor.
+  - El docente de 3B ve, evalúa y abre la entrega exacta (hash ✓); el de 3C recibe 403.
+  - El alumno ve la evaluación del docente en su reporte.
+- **Pruebas automáticas de la simulación (2026-12-02): 10 de 10.**
+  1. Un nutriente agotado detiene el crecimiento en los dos modelos.
+  2. Las funciones físicas son las mismas.
+  3. Misma lectura, misma decisión: 360 ciclos de 10 s y 0 diferencias.
+  4. Un programa aprobado mantiene la humedad entre 40 y 80 % el 100 % del tiempo en la maqueta y en el juego. Riega 1.20 L y 7.20 L, y la bomba nunca pasa de 5 min seguidos.
+  5. y 6. Conservación del agua en el juego (48 h) y en la maqueta (3 días), con error menor a 10⁻¹² L.
+  7. Pasos de 0.0064, 0.0256 y 0.25 h dan 16.94, 16.97 y 17.31 °C y un crecimiento de 0.175, 0.175 y 0.169.
+  8. La misma semilla da el mismo experimento y otra semilla da otro.
+  9. El riego queda bloqueado tras 3 fallas, con el sensor descompuesto y con el tanque vacío. El rearme funciona.
+  10. Se recuperan el estado de las bombas y del azar.
+- **Pruebas del 2026-12-02 (vista previa).**
+  - Reto PLC:
+    - las pruebas automáticas aprueban un programa correcto y fallan uno incompleto;
+    - se completaron los 5 pasos desde la interfaz;
+    - el código Arduino generado coincide con la escalera.
+  - Tablero:
+    - 9 módulos colocados y 8 de 8 pruebas, con el calefactor detectado como error;
+    - 8 módulos en el gabinete 3D, con la luz piloto encendida al regar;
+    - galería con HTML escapado.
+  - Guardado seguro:
+    - un guardado dañado, una excepción a la mitad y un guardado de otro alumno no se borran, dejan respaldo y avisan;
+    - después de una excepción, `window.nube` queda restaurada y el juego queda en estado limpio.
+  - Validación: dinero de $20 billones corregido, construcción y cultivo inventados descartados, pH 99 corregido a 10.
+  - El Espacio en un `textarea` no pausa y en el juego sí.
+  - «Nuevo juego» deja STEAM en la fase M, abre otra sesión de telemetría y hace un respaldo con la evidencia anterior.
+  - Bloques: 0 se acepta, vacío usa el valor predeterminado y un negativo se ajusta a 0.
+  - Al guardar: el aviso aparece si falla y se quita al guardar bien. Se conservan los eventos de evaluación aunque haya 700 riegos automáticos.
 - **Pruebas del 2026-11-11 al 2026-11-30 (vista previa).**
   - Flujo completo de las 5 fases STEAM: 50 eventos de telemetría, 0 inválidos, sin pedidos a internet.
   - La barra inferior no se encima de 800 a 1 920 px.
@@ -925,9 +1123,14 @@ Detalle: `AVANCE_DIA37.md`.
 
 ## 11. Estado actual y plan siguiente
 
-| Elemento | Estado al 2026-12-01 | Responsable |
+| Elemento | Estado al 2026-12-03 | Responsable |
 |---|---|---|
-| Invernadero Tycoon 3D · STEAM | Versión 2.2.0, artifact v27 publicado (privado) | RODRIGUEZ MATA |
+| Invernadero Tycoon 3D · STEAM | Versión 2.6.0, artifact v31 publicado (privado) | RODRIGUEZ MATA |
+| Reto PLC y tablero tipo homelab | Terminados (v28) | RODRIGUEZ MATA, HERNANDEZ SARDINA, PEREZ GALLEGOS y QUIÑONES GUTIERREZ |
+| Guardado seguro y telemetría validada | Terminados (v29) | RODRIGUEZ MATA |
+| Integración con la plataforma STEAM | Cliente y contrato terminados (v31); falta el lado del servidor en la plataforma de la escuela | RODRIGUEZ MATA |
+| Evidencias y evaluación por criterios | Terminadas (v31, rúbricas 2.6) | QUIÑONES GUTIERREZ, PEREZ GALLEGOS y HERNANDEZ SARDINA |
+| Coherencia maqueta–juego y pruebas automáticas | Terminadas (v30; 13 de 13 pruebas en la v31) | QUIÑONES GUTIERREZ, RODRIGUEZ MATA, PEREZ GALLEGOS y HERNANDEZ SARDINA |
 | Física y simulación (suelo, CO₂, fotosíntesis, calor) | Terminada y calibrada | QUIÑONES GUTIERREZ |
 | Gráficos (PBR, agua, condensación, LOD) | Terminados | HERNANDEZ SARDINA |
 | Economía, mercado, tecnologías y dinero inicial de $200 | Terminados | PEREZ GALLEGOS |
@@ -936,12 +1139,12 @@ Detalle: `AVANCE_DIA37.md`.
 | Prototipo físico | Trello: «Armar un prototipo piloto» completado; sin fotos ni registro | RODRIGUEZ MATA y HERNANDEZ SARDINA |
 | Rúbrica STEAM, bitácora del estudiante, presentación y versión 2 | En proceso según Trello del 2026-11-03 | HERNANDEZ SARDINA, PEREZ GALLEGOS y los cuatro |
 | Fichas imprimibles | Pendiente según Trello | Los cuatro |
-| Servidor para reunir las partidas del grupo | No se hizo | — |
+| Servidor para reunir las partidas del grupo | Servidor de referencia solo para desarrollo (v31); el real depende de la plataforma | RODRIGUEZ MATA |
 
 **Riesgos.**
 - Todo el trabajo digital vive en una carpeta de la sesión, sin repositorio. Si se borra la sesión, se pierde.
 - El artifact es privado: el grupo no puede abrirlo hasta que se comparta.
-- Lo guardado por cada alumno vive solo en su navegador, salvo que exporte el archivo .json.
+- Sin la plataforma conectada, lo guardado por cada alumno vive solo en su navegador, salvo que exporte el archivo .json.
 
 **Plan de la siguiente semana.**
 
@@ -961,9 +1164,9 @@ Detalle: `AVANCE_DIA37.md`.
 - 2026-11-05, 2026-11-06, 2026-11-07 y 2026-11-08;
 - del 2026-11-12 al 2026-11-29 (18 días).
 
-**Días sin commits.** Los 37 días, porque no hay repositorio.
+**Días sin commits.** Los 39 días, porque no hay repositorio.
 
-**Días documentados después.** Los 7 primeros días con actividad se reconstruyeron el 2026-11-10; la tarde del día 16 y los días 17, 36 y 37, el 2026-12-01.
+**Días documentados después.** Los 7 primeros días con actividad se reconstruyeron el 2026-11-10; la tarde del día 16 y los días 17, 36 y 37, el 2026-12-01; el día 38, el 2026-12-02 y el 2026-12-03; el día 39, el 2026-12-03.
 
 **Datos faltantes.**
 - Datos institucionales: docente, institución, materia y fechas oficiales.
@@ -1026,6 +1229,7 @@ Detalle: `AVANCE_DIA37.md`.
 | Fuentes Baloo 2, Atkinson Hyperlegible, JetBrains Mono (Fontsource 5.3.0; antes Google Fonts) | vendor/fuentes | SIL Open Font License |
 | DHT sensor library | Adafruit | MIT |
 | reportlab, pypdfium2, python-docx | PyPI | Licencias de cada proyecto (no verificadas una por una) |
+| Reels de referencia: «Write your first PLC Program (5 Steps)» (codeplc1) y homelab (kshitiz.kamal), Instagram, noviembre de 2026 | Solo se usó la idea del texto de cada publicación; no se copió contenido | Derechos de sus autores |
 | Claude (Anthropic) | Generó el código, los documentos y esta bitácora a partir de prompts del equipo, con revisión de cada responsable | Términos de servicio de Anthropic |
 | FAO-56 (Allen et al., 1998), Priestley y Taylor (1972), ASABE EP406.4, Horton (1940) | Modelos de la física del juego (js/fisica.js) | Citas en el código y el README |
 | 7 documentos técnicos de la carpeta tesis | Aportados por el equipo el 2026-11-03; ver el anexo H | Derechos de sus autores |
@@ -1071,6 +1275,10 @@ No hay commits. En su lugar, esta es la línea de tiempo de publicaciones regist
 | 11-11 12:35 | Invernadero Tycoon 3D | 25 | Quita la esfera fantasma |
 | 11-30 12:40 | Invernadero Tycoon 3D | 26 | Reporte, modo profesor y 3D interactivo |
 | 12-01 13:24 | Invernadero Tycoon 3D | 27 | Dinero inicial $200 |
+| 12-02 12:44 | Invernadero Tycoon 3D | 28 | Reto PLC y tablero tipo homelab |
+| 12-02 12:58 | Invernadero Tycoon 3D | 29 | Guardado seguro y telemetría validada |
+| 12-02 22:29 | Invernadero Tycoon 3D | 30 | Maqueta y juego coherentes |
+| 12-03 18:46 | Invernadero Tycoon 3D | 31 | Evidencias, evaluación y plataforma |
 
 ### Anexo B · Versiones del producto
 
@@ -1114,6 +1322,17 @@ R = responsable; A = apoyo. Asignado por el equipo el 2026-12-01. La columna IA 
 | Simulación 3D interactiva | A | R | R | A | X |
 | Rúbrica STEAM (Trello, en proceso) | | R | | | |
 | Bitácora del estudiante (Trello, en proceso) | | | R | | |
+| Reto PLC en 5 pasos (12-02) | | A | | R | X |
+| Tablero homelab: cálculos eléctricos (12-02) | R | | R | | X |
+| Tablero 3D y galería (12-02) | | R | | | X |
+| Revisión de código y guardado seguro (12-02) | A | | A | R | X |
+| Pruebas de los 15 puntos (12-02) | | R | R | | |
+| Coherencia de la simulación: física compartida y balance de agua (12-02) | R | | A | | X |
+| Riego cada 10 s, protección con bloqueo e invernadero.ino (12-02) | | | | R | X |
+| Azar con semilla y pruebas automáticas (12-02) | | A | R | | X |
+| Plataforma: sesión, sincronización, cola, entregas y servidor de referencia (12-03) | | | | R | X |
+| Evidencias, explicaciones y rúbricas 2.6 (12-03) | R | R | R | | X |
+| Pruebas 11 a 13 y de punta a punta (12-03) | | R | R | A | X |
 | Bitácora del proyecto (este documento) | A | A | A | R | X |
 | Presentación, versión 2 y fichas (Trello) | R | R | R | R | |
 
@@ -1152,7 +1371,16 @@ Estado al 2026-12-01, carpeta invernadero. Los archivos de antes del 2026-11-11 
 | arduino/invernadero.ino | 2 809 | 2026-10-26 | RODRIGUEZ MATA (IA) |
 | vendor/ (Babylon 9.31.3 y fuentes) | — | 2026-11-11 | RODRIGUEZ MATA |
 | docs/ (reporte, manual, UX/UI, fuentes técnicas) | — | 2026-11-03 a 2026-11-04 | QUIÑONES GUTIERREZ y HERNANDEZ SARDINA (IA) |
-| docs/bitacora/ (esta bitácora) | — | 2026-12-01 | RODRIGUEZ MATA (IA) |
+| js/plc.js (reto PLC) | — | 2026-12-02 | RODRIGUEZ MATA (IA) |
+| js/tablero.js (tablero homelab, 3D y galería) | — | 2026-12-02 | HERNANDEZ SARDINA y PEREZ GALLEGOS (IA) |
+| js/guardado.js y js/telemetria.js (guardado seguro y validación) | — | 2026-12-02 | RODRIGUEZ MATA (IA) |
+| js/pruebas.js (13 pruebas automáticas) | — | 2026-12-03 | PEREZ GALLEGOS (IA) |
+| js/evidencias.js (hipótesis, experimentos, explicaciones, aprendizajes y evaluación) | — | 2026-12-03 | HERNANDEZ SARDINA y QUIÑONES GUTIERREZ (IA) |
+| js/plataforma.js y config/plataforma.js (cliente de la plataforma) | — | 2026-12-03 | RODRIGUEZ MATA (IA) |
+| herramientas/servidor_plataforma.py y login.html (servidor de referencia) | — | 2026-12-03 | RODRIGUEZ MATA (IA) |
+| docs/integracion-plataforma.md y contratos/guardado-proyecto.schema.json | — | 2026-12-03 | RODRIGUEZ MATA (IA) |
+| arduino/invernadero.ino (protección con bloqueo y rearme) | — | 2026-12-02 | RODRIGUEZ MATA (IA) |
+| docs/bitacora/ (esta bitácora) | — | 2026-12-03 | RODRIGUEZ MATA (IA) |
 
 ### Anexo F · Tablas de horas
 
@@ -1166,7 +1394,7 @@ Todos están en la carpeta invernadero:
 - **Código físico:** arduino/invernadero.ino.
 - **PDF:** Reporte, Manual y Bitácora de juego.
 - **Word:** Documento UX/UI, versiones 1 y 2.
-- **Esta bitácora:** carpeta docs/bitacora (BITACORA_GENERAL.md, AVANCE_DIA1–37.md, .tex y .pdf).
+- **Esta bitácora:** carpeta docs/bitacora (BITACORA_GENERAL.md, AVANCE_DIA1–39.md, .tex y .pdf).
 
 ### Anexo H · Fuentes técnicas
 
@@ -1196,3 +1424,6 @@ Cada cifra se volvió a medir contra su fuente. Esto es lo que se corrigió:
 | Bucle del generador de bitácoras diarias | Carpeta bitacora | Escribió archivos repetidos por un error de la IA; se borró la carpeta y se regeneró (16 archivos) |
 | Fechas de publicación v19 a v27 (2026-12-01) | Historial de publicaciones del registro | Se tomaron del registro y se pasaron a UTC-6 |
 | Valor del dinero inicial antes de $20 000 000 000 000 (2026-12-01) | Registro de la sesión | El último valor anterior era $200 |
+| Contenido de los reels de Instagram (2026-12-02) | Páginas /reel/ leídas por la IA | Solo texto de la publicación y comentarios; los videos no se vieron |
+| Hora de la revisión de coherencia y de la v30 (2026-12-03) | Registro de la sesión | 2026-12-02 22:18 y 22:29 (UTC-6): van en el día 38 |
+| Responsables de las tareas S6-33 a S6-39 (2026-12-03) | Áreas asignadas el 2026-12-01 | El prompt no nombra responsables; se asignaron por área STEAM. Todo el código lo generó la IA |

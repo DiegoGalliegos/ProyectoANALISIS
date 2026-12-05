@@ -1,0 +1,44 @@
+{
+  "nota": "CUENTAS DE EJEMPLO solo para el servidor de referencia (desarrollo y pruebas). No usar en producción.",
+  "usuarios": [
+    {
+      "id": "prof.lopez",
+      "nombre": "Prof. López",
+      "rol": "docente",
+      "grupos": [
+        "3B"
+      ],
+      "clave": "prueba-d1fcb0"
+    },
+    {
+      "id": "prof.ruiz",
+      "nombre": "Prof. Ruiz",
+      "rol": "docente",
+      "grupos": [
+        "3C"
+      ],
+      "clave": "prueba-5d551f"
+    },
+    {
+      "id": "3B-07",
+      "nombre": "Alumno 3B-07",
+      "rol": "alumno",
+      "grupo": "3B",
+      "clave": "prueba-e66e07"
+    },
+    {
+      "id": "3B-08",
+      "nombre": "Alumno 3B-08",
+      "rol": "alumno",
+      "grupo": "3B",
+      "clave": "prueba-e1421b"
+    },
+    {
+      "id": "3C-01",
+      "nombre": "Alumno 3C-01",
+      "rol": "alumno",
+      "grupo": "3C",
+      "clave": "prueba-ea0b72"
+    }
+  ]
+}

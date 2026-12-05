@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.6.0",
   "descripcion": "Rúbricas por fase. Cuatro niveles de desempeño; cada criterio dice qué observar y qué evidencia de telemetría lo respalda.",
   "niveles": [
     {
@@ -31,23 +31,23 @@
         {
           "id": "M-C1",
           "nombre": "Área de cultivo",
-          "evidencia": "matematicas_intento (problema = area)",
+          "evidencia": "matematicas_intento (problema = area, tipo_error) + explicacion_registrada (M-C1)",
           "descriptores": [
             "No llega al resultado.",
-            "Llega al resultado en cm² pero no lo convierte a m².",
-            "Calcula el área en m² con hasta 3 intentos.",
-            "Calcula el área en m² al primer intento y explica la conversión."
+            "Llega a un resultado con errores de unidades o de interpretación que no corrige (por ejemplo, deja el área en cm²).",
+            "Calcula el área en m²; si se equivocó, fue en el cálculo o en la captura, y lo corrigió.",
+            "Calcula el área en m² y explica con sus palabras por qué se divide entre 10 000 al pasar de cm² a m²."
           ]
         },
         {
           "id": "M-C2",
           "nombre": "Litros y tiempo de riego",
-          "evidencia": "matematicas_intento (problema = litros / tiempo)",
+          "evidencia": "matematicas_intento (problema = litros / tiempo, tipo_error) + explicacion_registrada (M-C2)",
           "descriptores": [
             "No relaciona lámina, área y caudal.",
-            "Calcula los litros pero no el tiempo.",
-            "Calcula litros y tiempo con hasta 3 intentos.",
-            "Calcula ambos al primer intento con las unidades correctas."
+            "Calcula los litros pero no el tiempo, o confunde horas, minutos y segundos.",
+            "Calcula litros y tiempo; los errores que tuvo fueron de cálculo o de captura y los corrigió.",
+            "Calcula ambos y explica las unidades: L/m² × m² = L y L ÷ (L/h) = h."
           ]
         }
       ]
@@ -75,7 +75,7 @@
         {
           "id": "S-C2",
           "nombre": "Balance N-P-K",
-          "evidencia": "ciencia_intento",
+          "evidencia": "ciencia_intento + explicacion_registrada (S-C2)",
           "descriptores": [
             "No identifica qué nutriente falta.",
             "Corrige un nutriente y descuida otro.",
@@ -150,12 +150,12 @@
         {
           "id": "T-C2",
           "nombre": "Validación en simulación",
-          "evidencia": "programa_ejecutado (resultado)",
+          "evidencia": "programa_ejecutado (resultado) + experimento_registrado (hipótesis y conclusión)",
           "descriptores": [
             "La planta muere o el tanque se vacía.",
             "La planta vive pero pasa mucho tiempo fuera de rango.",
             "Aprueba en la maqueta: salud ≥ 70 %, humedad en rango ≥ 70 % del tiempo, bidón sin vaciarse.",
-            "Aprueba gastando menos agua que el programa de ejemplo."
+            "Aprueba y su conclusión compara el resultado con su hipótesis (y con otro intento) para explicar por qué funcionó."
           ]
         }
       ]
@@ -171,26 +171,89 @@
         {
           "id": "A-C1",
           "nombre": "Diseño bioclimático",
-          "evidencia": "diseno_entregado (t_max, t_min)",
+          "evidencia": "experimento_registrado (A) + explicacion_registrada (A-C1)",
           "descriptores": [
             "El clima simulado sale del rango.",
             "Solo controla el calor o solo el frío.",
-            "Mantiene 10–32 °C en el día simulado.",
-            "Mantiene el rango y explica el efecto de cada decisión."
+            "Mantiene 10–32 °C en el día de prueba.",
+            "Mantiene el rango y explica el efecto de cada decisión con lo que observó en sus experimentos."
           ]
         },
         {
           "id": "A-C2",
-          "nombre": "Ficha y justificación",
-          "evidencia": "diseno_entregado (justificacion_caracteres)",
+          "nombre": "Justificación de las decisiones",
+          "evidencia": "explicacion_registrada (A-C1, A-C2, A-C4) — la revisa el docente; el largo no cuenta",
           "descriptores": [
             "Sin justificación.",
-            "Justificación de menos de 80 caracteres.",
-            "Justifica orientación, ventilación y materiales.",
-            "Relaciona cada decisión con una de las cinco áreas STEAM."
+            "Describe sus decisiones sin explicar por qué.",
+            "Explica cada decisión (ventilación, protección, materiales) con su efecto esperado.",
+            "Relaciona cada decisión con el resultado de sus experimentos y con una de las cinco áreas STEAM."
+          ]
+        },
+        {
+          "id": "A-C3",
+          "nombre": "Comparación de diseños",
+          "evidencia": "comparacion_registrada (A) + dos experimento_registrado",
+          "descriptores": [
+            "No compara diseños.",
+            "Corre dos diseños pero no dice qué cambió.",
+            "Compara dos diseños y señala qué cambió y qué resultó distinto.",
+            "Explica por qué uno funcionó mejor con conceptos (radiación, ventilación, inercia térmica)."
+          ]
+        },
+        {
+          "id": "A-C4",
+          "nombre": "Intención estética y funcional",
+          "evidencia": "explicacion_registrada (A-C4) + color de macetas, adornos y ficha",
+          "descriptores": [
+            "No toma decisiones estéticas.",
+            "Elige colores o adornos sin explicar para qué.",
+            "Explica para qué y para quién eligió colores, forma y adornos.",
+            "Une la intención estética con la función (por ejemplo, color claro para no calentar la maceta) y la muestra en la ficha."
+          ]
+        }
+      ],
+      "evidencias_arte_diseno": [
+        "Decisiones de diseño explicadas (ventilación, protección, materiales, estética)",
+        "Experimentos del día de prueba con hipótesis y conclusión",
+        "Comparación de al menos dos diseños",
+        "Ficha de entrega con colores, adornos y materiales elegidos"
+      ]
+    },
+    {
+      "id": "RUB-X",
+      "fase": "X",
+      "nombre": "Transversal",
+      "objetivos": [],
+      "criterios": [
+        {
+          "id": "X-REL",
+          "nombre": "Relación decisión → explicación → resultado",
+          "evidencia": "experimentos, comparaciones y explicaciones (cuaderno de experimentos)",
+          "descriptores": [
+            "Decide sin explicar o sin mirar el resultado.",
+            "Explica, pero la explicación no corresponde a lo que pasó.",
+            "Explica cada decisión y la conecta con el resultado observado.",
+            "Usa el resultado para corregir su decisión y lo explica con conceptos (unidades, ley del mínimo, balance de calor)."
+          ]
+        },
+        {
+          "id": "X-APR",
+          "nombre": "Lecciones aprendidas",
+          "evidencia": "leccion_registrada + revisión del docente",
+          "descriptores": [
+            "No registra aprendizajes.",
+            "Registra lo que pasó sin decir qué aprendió.",
+            "Dice qué aprendió de un error o experimento.",
+            "Dice cómo aplicaría lo aprendido en otro proyecto."
           ]
         }
       ]
     }
+  ],
+  "principios": [
+    "El número de intentos no decide el nivel: se miran el tipo de error (cálculo, unidades, interpretación, interfaz) y la explicación. Acertar a la primera no prueba por sí solo mayor comprensión.",
+    "El largo de un texto no es evidencia de calidad: las explicaciones las valora el docente con el descriptor.",
+    "Cada experimento se evalúa junto con su hipótesis, su configuración y su conclusión."
   ]
 }

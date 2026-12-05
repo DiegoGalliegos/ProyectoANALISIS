@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plataforma.guardado-proyecto/1",
+  "title": "Contrato general de guardado de proyectos de la plataforma STEAM",
+  "description": "Envoltura común para el guardado de cualquier proyecto. Lo propio de cada proyecto va en «estado». «resumen» alimenta los paneles del alumno y del docente.",
+  "type": "object",
+  "required": [
+    "esquema",
+    "proyecto",
+    "alumno",
+    "dispositivo",
+    "revision_base",
+    "actualizado",
+    "resumen",
+    "estado"
+  ],
+  "properties": {
+    "esquema": {
+      "const": "plataforma.guardado-proyecto/1"
+    },
+    "proyecto": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 20
+        }
+      }
+    },
+    "alumno": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Id del alumno de la SESIÓN; el servidor lo compara con la sesión"
+    },
+    "dispositivo": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "revision_base": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Revisión del servidor sobre la que se hizo este guardado (también va en If-Match)"
+    },
+    "actualizado": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "resumen": {
+      "type": "object",
+      "properties": {
+        "dia": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nivel": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dinero": {
+          "type": "integer"
+        },
+        "cosechas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fases": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "evidencias": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "entregas": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "estado": {
+      "type": "object",
+      "description": "Estado completo del proyecto (en el invernadero: el mismo objeto que exporta el juego: v, juego, steam, telemetria)"
+    }
+  }
+}

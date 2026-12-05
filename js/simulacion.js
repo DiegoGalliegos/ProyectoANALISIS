@@ -12,7 +12,7 @@ const esDeDia = () => { const h = horaDia(), E = estacion(); return h >= E.amane
 const horaTexto = () => { const h = horaDia(), hh = Math.floor(h), mm = Math.floor((h - hh) * 6) * 10; return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`; };
 // Dificultad por etapas (CONFIG.dificultad): primero calma, luego eventos leves, al final eventos fuertes
 function sortearClima(dia) {
-  const D = CONFIG.dificultad, r = Math.random();
+  const D = CONFIG.dificultad, r = azar();
   if (dia <= D.diasDeGracia) return r < 0.75 ? "soleado" : "nublado";
   if (dia <= D.diasSoloLeves || !juego.tutorialHecho) return r < 0.45 ? "soleado" : r < 0.65 ? "nublado" : r < 0.85 ? "lluvia" : "fresco";
   // Fase 2: después de los días leves, el clima depende de la estación de ESE día
@@ -79,9 +79,10 @@ function actualizarClima(horas) {
 }
 
 /* ---------- 3.5 Arduino [T6]: riego por humedad del suelo y control térmico ---------- */
-function arduino() {
+function arduino(horas = 0.25) {
   // v2.0: si el estudiante aprobó la fase T, el Arduino usa SU programa de bloques (js/steam.js)
-  const conPrograma = tiene("arduinoRiego") && typeof STEAM !== "undefined" && STEAM.ejecutarPrograma();
+  // v2.5: recibe la duración del paso para revisar la tierra cada 10 s, igual que la maqueta
+  const conPrograma = tiene("arduinoRiego") && typeof STEAM !== "undefined" && STEAM.ejecutarPrograma(horas);
   if (tiene("arduinoRiego") && !conPrograma) juego.plantas.forEach((p, i) => { if (p && p.viva && juego.suelo[i].humedad < Math.min(juego.umbralRiego, riegoDe(p.tipo).ideal[0])) regar(i, null, true); });
   if (tiene("arduinoTermico")) {
     // histéresis de 6 °C para que el ventilador no prenda y apague a cada rato
@@ -284,7 +285,7 @@ function cosechar(i, origen, tarifa = 0) {
   if (p.carencia > 0) { precio = 0; infraccion(`cosechaste ${c.nombre.toLowerCase()} durante el periodo de carencia`); aviso("¡Cosechaste con residuos de plaguicida! Nadie lo compra: $0.", "mal grande"); }
   // Paso 2: cosecha doble (Agricultura)
   let doble = false;
-  if (precio && Math.random() < ef("dobleCosecha")) { doble = true; setTimeout(() => aviso(`🎁 ¡Cosecha doble! La maceta ${i + 1} dio el doble.`, "bien grande"), 400); registrar(`¡Cosecha doble en la maceta ${i + 1}!`, "b"); }
+  if (precio && azar() < ef("dobleCosecha")) { doble = true; setTimeout(() => aviso(`🎁 ¡Cosecha doble! La maceta ${i + 1} dio el doble.`, "bien grande"), 400); registrar(`¡Cosecha doble en la maceta ${i + 1}!`, "b"); }
   // Fase 4: si hay un pedido de este cultivo, la cosecha se entrega al pedido (paga al completarlo)
   const pedido = precio && !p.mutante ? pedidoPara(p.tipo) : null;
   if (pedido) { estallido(p.raiz.getAbsolutePosition()); if (tarifa) gastoFijo(tarifa); entregarPedido(pedido, origen, `${c.art} ${nombreDe(p).toLowerCase()}`); }
@@ -302,14 +303,14 @@ function cosechar(i, origen, tarifa = 0) {
     }
   }
   // Fase 3: al cosechar puede salir una semilla mutante (10 %)
-  if (precio && CONFIG.mutaciones.variantes[p.tipo] && Math.random() < CONFIG.mutaciones.probabilidad + ef("mutacion")) {
+  if (precio && CONFIG.mutaciones.variantes[p.tipo] && azar() < CONFIG.mutaciones.probabilidad + ef("mutacion")) {
     const v = CONFIG.mutaciones.variantes[p.tipo];
     juego.semillasMutantes[p.tipo] = (juego.semillasMutantes[p.tipo] || 0) + 1;
     setTimeout(() => aviso(`✦ ¡Semilla mutante! Obtuviste una semilla de ${v.nombre}. Siémbrala: se vende 3 veces más cara.`, "plaga grande", c.icono), 700);
     registrar(`¡Encontraste una semilla mutante de ${v.nombre.toLowerCase()}!`, "p");
   }
   // Paso 2: clonación de tejidos (Ciencia)
-  if (precio && Math.random() < ef("clonar")) { juego.semillas[p.tipo] = (juego.semillas[p.tipo] || 0) + 1; registrar(`Clonación: obtuviste una semilla gratis de ${c.nombre.toLowerCase()}.`, "b"); }
+  if (precio && azar() < ef("clonar")) { juego.semillas[p.tipo] = (juego.semillas[p.tipo] || 0) + 1; registrar(`Clonación: obtuviste una semilla gratis de ${c.nombre.toLowerCase()}.`, "b"); }
   if (precio) ganarXP(c.xp * (p.mutante ? CONFIG.niveles.xpMutante : 1), origen);   // JUEGAZO: cosechar da experiencia
   juego.stats.cosechas++; const s = juego.suelo[i]; s.nutrientes = Math.max(0, s.nutrientes - CONFIG.suelo.extraccionCosecha); s.ultimo = p.tipo;
   if (tiene("compostera")) juego.compost += 2;
@@ -323,7 +324,7 @@ function cosechar(i, origen, tarifa = 0) {
 }
 function matar(p, causa) {
   // Paso 2 · Ciencia: «Rescate de plantas» puede salvar una vez a cada planta
-  if (!p.revivida && Math.random() < ef("revivir")) {
+  if (!p.revivida && azar() < ef("revivir")) {
     p.revivida = true; p.salud = 35; p.horasSinAgua = 0; p.causaPend = null;
     const s = juego.suelo[p.i], R = riegoDe(p.tipo);
     if (s.humedad > R.max - 12) s.humedad = R.ideal[1]; if (s.humedad <= 0) s.humedad = R.ideal[0];
@@ -350,9 +351,10 @@ function actualizarPlantas(horas) {
     const secado = evapotranspiracion(p, s, t) / FIS.mmPorPunto
       * (tiene("cubierta") ? 1 : 1.15) * (juego.clima === "calor" ? 1.3 : 1)   // sin techo y en ola de calor seca más
       * Math.max(0.3, 1 - ef("ahorroAgua"));                                     // Paso 2: riego hidropónico, reciclador…
-    s.humedad = Math.max(0, s.humedad - secado * horas);
+    const sale = Math.min(s.humedad, secado * horas);                           // no se puede evaporar más agua de la que hay
+    s.humedad -= sale; s.etL = (s.etL || 0) + sale * FIS.litrosPorPunto;        // v2.5: contador para el balance de agua
     // sin techo, la lluvia cae sobre la maceta (≈ 1.2 mm/h) y entra por infiltración como cualquier riego
-    if (!tiene("cubierta") && C.lluvia) s.charco = (s.charco || 0) + 6 * FIS.litrosPorPunto * horas;
+    if (!tiene("cubierta") && C.lluvia) { const L = 6 * FIS.litrosPorPunto * horas; s.charco = (s.charco || 0) + L; s.entradaL = (s.entradaL || 0) + L; }
     aguaSuelo(s, horas);                                                         // infiltración del charco + drenaje sobre capacidad de campo
     // ---- 2) FACTORES DE LA FOTOSÍNTESIS ----
     const tMax = c.tMax + ef("toleranciaCalor"), protC = 1 - Math.min(0.8, ef("protClima"));   // Paso 2: resistencia al calor y protección del clima
@@ -411,8 +413,8 @@ function actualizarPlagas(horas) {
     if (!p.plaga && p.crecimiento > 0.12 && diaActual() > CONFIG.dificultad.diasDeGracia) {   // sin plagas en los días de gracia
       const opciones = [["pulgon", 1 * (tiene("antiafidos") ? 0.4 : 1)], ["mosca", (juego.tIn > 26 ? 1.2 : 0.2) * (tiene("antiafidos") ? 0.4 : 1)], ["hongo", juego.hrIn > 80 ? 2 : 0.1], ["arana", juego.tIn > 28 && juego.hrIn < 45 ? 1.6 : 0.1]];
       const total = opciones.reduce((s, o) => s + o[1], 0);
-      if (Math.random() < P.probPorHora * total * prev * (diaActual() <= CONFIG.dificultad.diasSoloLeves ? 0.5 : 1) * horas) {
-        let r = Math.random() * total, tipo = "pulgon"; for (const [k, w] of opciones) { r -= w; if (r <= 0) { tipo = k; break; } }
+      if (azar() < P.probPorHora * total * prev * (diaActual() <= CONFIG.dificultad.diasSoloLeves ? 0.5 : 1) * horas) {
+        let r = azar() * total, tipo = "pulgon"; for (const [k, w] of opciones) { r -= w; if (r <= 0) { tipo = k; break; } }
         p.plaga = { tipo, nivel: 3, detectada: false };
         crearBichos(p);
       }

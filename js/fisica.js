@@ -10,6 +10,49 @@
    Priestley y Taylor (1972); ASABE EP406.4 (coeficientes U de cubiertas).
    Script clásico: se carga ANTES de nucleo.js porque nuevoJuego() usa nuevoSuelo(). */
 "use strict";
+/* ==========================================================================
+   v2.5 · AZAR REPRODUCIBLE (semilla)
+   Todo lo aleatorio de la SIMULACIÓN (clima, plagas, mercado, pedidos, mutaciones, suelo inicial, datos de las fases)
+   sale de este generador. Con la misma semilla, el mismo experimento da exactamente los mismos resultados.
+   - La semilla se guarda en la partida (juego.semilla) y el estado del generador también (juego.azarEstado).
+   - Se puede fijar en la dirección: index.html?semilla=1234 (útil para comparar experimentos en clase).
+   - Lo puramente visual (partículas, posiciones de adornos) sigue usando Math.random.
+   Generador «mulberry32»: rápido, de 32 bits y con buena distribución para un juego. */
+const AZAR = (() => {
+  let estado = 1;
+  const sembrar = (n) => { estado = (Number(n) >>> 0) || 1; };
+  function siguiente() {
+    estado = (estado + 0x6D2B79F5) >>> 0;
+    let t = estado; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const semillaNueva = () => (Math.floor(Math.random() * 4294967295) >>> 0) || 1;
+  return { sembrar, siguiente, semillaNueva, get estado() { return estado; } };
+})();
+const azar = () => AZAR.siguiente();
+
+/* ==========================================================================
+   v2.5 · FÍSICA COMÚN: las MISMAS funciones para la maqueta de laboratorio (js/banco.js) y el juego.
+   Si cambia una ecuación, cambia en los dos lados (así no se separan los resultados).
+   ========================================================================== */
+const FIS_COMUN = {
+  LAMBDA: 2.45e6,                                                   // J/kg · calor latente de vaporización (FAO-56)
+  GAMMA: 0.066,                                                     // kPa/°C · constante psicrométrica (FAO-56)
+  RHO_CP: 1200,                                                     // J/(m³·K) · capacidad calorífica del aire
+  es: (T) => 0.6108 * Math.exp(17.27 * T / (T + 237.3)),                         // kPa (FAO-56 ec. 11)
+  pendiente: (T) => 4098 * FIS_COMUN.es(T) / Math.pow(T + 237.3, 2),            // kPa/°C (FAO-56 ec. 13)
+  vaporSat: (T) => 2165 * FIS_COMUN.es(T) / (T + 273.15),                       // g/m³ de vapor que caben en el aire
+  // Evapotranspiración de referencia Priestley-Taylor (mm/h) con la radiación que llega a la planta (W/m²)
+  etPriestleyTaylor: (Gin, T) => Gin > 0 ? 1.26 * FIS_COMUN.pendiente(T) / (FIS_COMUN.pendiente(T) + FIS_COMUN.GAMMA) * 0.7 * Gin * 3600 / FIS_COMUN.LAMBDA : 0,
+  // Estrés hídrico Ks (FAO-56 ec. 84, p = 0.5): fraccion = agua disponible ÷ agua útil (0–1)
+  ks: (fraccion) => fraccion >= 0.5 ? 1 : Math.max(0, Math.min(1, fraccion / 0.5)),
+  // Respuesta a un nutriente escaso (ley del mínimo de Liebig). r = lo que hay ÷ lo que necesita el cultivo.
+  //   r = 0 → 0 (sin ese nutriente NO hay crecimiento) · sube en línea recta hasta 1 en r = 0.5 · de ahí en adelante, 1.
+  //   Igual en el laboratorio y en el juego (antes la maqueta dejaba un mínimo de 0.1).
+  respuestaNutriente: (r) => (r <= 0 ? 0 : r < 0.5 ? r / 0.5 : 1),
+  ET_NOCHE: 0.02                                                    // mm/h · lo poco que transpira una planta de noche
+};
+
 const FIS = {
   LAMBDA: 2.45e6,          // J/kg · calor latente de vaporización (FAO-56)
   GAMMA: 0.066,            // kPa/°C · constante psicrométrica a nivel del mar (FAO-56)
@@ -24,9 +67,7 @@ const FIS = {
   cubiertas: { polietileno: { nombre: "Polietileno", tau: 0.85, U: 6.5, tauIR: 0.55 }, policarbonato: { nombre: "Policarbonato", tau: 0.78, U: 3.5, tauIR: 0.03 } },
   // Necesidad de N-P-K por categoría (índice 0–100 del kit de prueba de suelo)
   necesidad: { hortalizas: { N: 60, P: 40, K: 50 }, frutas: { N: 45, P: 45, K: 65 }, hierbas: { N: 50, P: 35, K: 40 }, flores: { N: 40, P: 60, K: 50 }, exoticas: { N: 55, P: 50, K: 60 } },
-  es: (T) => 0.6108 * Math.exp(17.27 * T / (T + 237.3)),                 // kPa (FAO-56 ec. 11)
-  pendiente: (T) => 4098 * FIS.es(T) / Math.pow(T + 237.3, 2),            // kPa/°C (FAO-56 ec. 13)
-  vaporSat: (T) => 2165 * FIS.es(T) / (T + 273.15)                        // g/m³ de vapor que caben en el aire
+  es: FIS_COMUN.es, pendiente: FIS_COMUN.pendiente, vaporSat: FIS_COMUN.vaporSat   // las mismas que usa la maqueta (FIS_COMUN)
 };
 // 1 % del sensor de humedad = 0.2 mm de lámina = 0.076 L en la maceta
 FIS.mmPorPunto = FIS.aguaUtilMm / 100;
@@ -36,7 +77,7 @@ const litrosAMm = (L) => L / FIS.macetaM2;     // 1 L/m² = 1 mm
 /* ---- suelo de una maceta: N, P y K por separado ---- */
 function nuevoSuelo(base = {}) {
   // humedad: % del sensor (0 = punto de marchitez, 100 = saturado) · charco: litros sobre la tierra que aún no se infiltran
-  const s = { humedad: base.humedad ?? 30, charco: 0, ph: base.ph ?? +(5.7 + Math.random() * 2.1).toFixed(1), N: base.N ?? 45, P: base.P ?? 40, K: base.K ?? 45, ultimo: null, drenadoL: 0 };
+  const s = { humedad: base.humedad ?? 30, charco: 0, ph: base.ph ?? +(5.7 + azar() * 2.1).toFixed(1), N: base.N ?? 45, P: base.P ?? 40, K: base.K ?? 45, ultimo: null, drenadoL: 0 };
   // «nutrientes» se lee como el más escaso; si alguien suma o resta, se reparte entre los tres
   Object.defineProperty(s, "nutrientes", {
     get() { return Math.min(this.N, this.P, this.K); },
@@ -55,8 +96,7 @@ function nuevoSuelo(base = {}) {
 function factorNPK(s, categoria) {
   const n = FIS.necesidad[categoria] || FIS.necesidad.hortalizas;
   const r = Math.max(0, Math.min(s.N / n.N, s.P / n.P, s.K / n.K));
-  if (r < 0.5) return r / 0.5;
-  if (r <= 1) return 1;
+  if (r <= 1) return FIS_COMUN.respuestaNutriente(r);              // escasez: la misma respuesta que la maqueta
   return 1 + 0.3 * Math.min(1, (r - 1) / 0.15);
 }
 // Lo que extrae la planta al crecer: por cada ciclo completo (crecimiento 0 → 1) se lleva 6 % de lo que pide de cada nutriente
@@ -92,11 +132,10 @@ function radiacionDentro() {
 // Evapotranspiración de una maceta en mm/h (Priestley-Taylor × coeficiente de cultivo × estrés hídrico)
 function evapotranspiracion(p, s, tIn) {
   const Gin = radiacionDentro();
-  if (Gin <= 0) return 0.02;
-  const Rn = 0.7 * Gin, D = FIS.pendiente(tIn);
-  const ETpt = 1.26 * D / (D + FIS.GAMMA) * Rn * 3600 / FIS.LAMBDA;           // mm/h
+  if (Gin <= 0) return FIS_COMUN.ET_NOCHE;
+  const ETpt = FIS_COMUN.etPriestleyTaylor(Gin, tIn);                       // mm/h · la misma ecuación que la maqueta
   const kc = { very_low: 0.4, low: 0.6, med: 0.85, high: 1.05 }[CONFIG.cultivos[p.tipo].agua] ?? 0.85;
-  const Ks = s.humedad >= 50 ? 1 : clamp(s.humedad / 50, 0, 1);              // FAO-56 ec. 84 con p = 0.5
+  const Ks = FIS_COMUN.ks(s.humedad / 100);                                   // FAO-56 ec. 84 con p = 0.5 (misma función)
   return ETpt * (0.5 + 0.5 * clamp(p.crecimiento * 1.4, 0, 1)) * kc * Ks;    // las plantas chicas evaporan menos
 }
 
@@ -130,7 +169,8 @@ function balanceInvernadero(horas, tOut, hrOut) {
   if (juego.rhoV > tope) { condG = (juego.rhoV - tope) * g.volumen; juego.rhoV = tope; }
   // la condensación escurre por el plástico y regresa a las macetas con planta (ciclo del agua cerrado)
   const conPlanta = juego.plantas.map((p, i) => (p && p.viva ? i : -1)).filter((i) => i >= 0);
-  if (condG > 0 && conPlanta.length) conPlanta.forEach((i) => (juego.suelo[i].humedad = Math.min(100, juego.suelo[i].humedad + condG / 1000 / conPlanta.length / FIS.litrosPorPunto)));
+  // v2.5: entra como charco y se cuenta como entrada (antes se recortaba en 100 % y ese agua desaparecía del balance)
+  if (condG > 0 && conPlanta.length) conPlanta.forEach((i) => { const s = juego.suelo[i], L = condG / 1000 / conPlanta.length; s.charco = (s.charco || 0) + L; s.entradaL = (s.entradaL || 0) + L; });
   // --- calor ---
   const ganancia = Gin * g.piso * 0.5 +   // la mitad del sol se queda como calor en el aire (el resto se refleja o lo guarda el suelo)
 (juego.calefactor ? FIS.calefactorW * (1 + ef("calefExtra") / 8) : 0);
@@ -175,7 +215,7 @@ const aguaTotal = (s) => s.humedad + (s.charco || 0) / FIS.litrosPorPunto;
 // Echa «litros» de agua durante «minutos» sobre la maceta: entra lo que la tierra puede absorber, el resto queda en charco.
 // Devuelve los litros que se infiltraron.
 function aplicarAgua(s, litros, minutos) {
-  s.charco = (s.charco || 0) + litros;
+  s.charco = (s.charco || 0) + litros; s.entradaL = (s.entradaL || 0) + litros;   // v2.5: contador para el balance de agua
   return infiltrar(s, minutos / 60);
 }
 // Mueve agua del charco a la tierra durante «horas» (respeta la capacidad de infiltración y el espacio libre)
@@ -204,6 +244,10 @@ function drenar(s, horas) {
 }
 // Paso del agua del suelo de una maceta (se llama desde actualizarPlantas en cada paso de 15 min)
 function aguaSuelo(s, horas) { infiltrar(s, horas); drenar(s, horas); }
+// v2.5 · BALANCE DE AGUA de una maceta (litros). Debe cumplirse siempre:
+//   agua guardada ahora − agua guardada al inicio = entradas − evapotranspiración − drenaje
+//   (entradas = riego + lluvia + aspersores + condensación). Lo usan las pruebas automáticas (js/pruebas.js).
+const aguaGuardadaL = (s) => s.humedad * FIS.litrosPorPunto + (s.charco || 0);
 // Compatibilidad: antes el exceso se drenaba de golpe; ahora el drenaje es gradual (drenar) y aquí no se hace nada
 function lixiviar() {}
 

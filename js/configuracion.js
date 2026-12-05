@@ -555,6 +555,6 @@ function nuevoMercado() {
 // un día de mercado: el precio camina al azar, pero lo jala de regreso hacia el 100 %
 function pasoPrecio(f, golpeCategoria) {
   const MC = CONFIG.mercado;
-  const nuevo = f + (1 - f) * MC.retorno + (Math.random() * 2 - 1) * MC.paso + golpeCategoria;
+  const nuevo = f + (1 - f) * MC.retorno + (azar() * 2 - 1) * MC.paso + golpeCategoria;
   return Math.min(1 + MC.variacion, Math.max(1 - MC.variacion, nuevo));   // (sin clamp(): esto corre antes de que exista)
 }

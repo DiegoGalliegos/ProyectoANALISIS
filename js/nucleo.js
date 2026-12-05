@@ -4,8 +4,16 @@
 "use strict";
 /* ---- estado del juego ---- */
 const juego = {};
-function nuevoJuego() {
+function nuevoJuego(semillaFija) {
+  // v2.5: semilla del azar de la simulación: la que se pida (pruebas), la de ?semilla=N en la dirección o una al azar.
+  // Se siembra ANTES de crear el suelo y el mercado, que también usan el azar.
+  let semilla = Number.isFinite(semillaFija) ? semillaFija : null;
+  if (semilla == null) try { semilla = parseInt(new URLSearchParams(location.search).get("semilla"), 10); } catch (e) {}
+  if (!Number.isFinite(semilla) || semilla <= 0) semilla = AZAR.semillaNueva();
+  AZAR.sembrar(semilla);
   Object.assign(juego, {
+    semilla: semilla >>> 0, azarEstado: 0,                  // el estado del generador se copia al guardar
+    riegoCtl: Array(8).fill(null),                          // v2.5: estado interno de la bomba de cada maceta (programa de la fase T)
     dinero: CONFIG.dineroInicial, agua: 0, hora: CONFIG.tiempo.horaInicio, velocidad: 1, velAnterior: 1,
     construido: {}, materiales: { estructura: null, cubierta: null },
     integridad: 100,                                        // estado de la cubierta (el viento daña el polietileno)
@@ -25,7 +33,8 @@ function nuevoJuego() {
     bateria: CONFIG.dron.bateria.max, dronSinBateria: false, ventasDron: 0, deco: [], colorMacetas: "original",
     pronostico2: null,  // Paso 2: clima de pasado mañana (con estación meteorológica)
     bodega: [], mercado: nuevoMercado(), evento: null, proxEvento: 0,  // Paso 3: cosechas guardadas, precios del mercado y evento activo
-    co2: 420, co2Flujo: 0, rhoV: null, fisica: null                    // v2.1: CO₂ del aire (ppm) y lo que sueltan/absorben las plantas (µmol/s)
+    co2: 420, co2Flujo: 0, rhoV: null, fisica: null,
+    plc: null, tablero: null                                          // v2.3: reto PLC y tablero de control (se crean al abrirlos)                    // v2.1: CO₂ del aire (ppm) y lo que sueltan/absorben las plantas (µmol/s)
   });
 }
 nuevoJuego();

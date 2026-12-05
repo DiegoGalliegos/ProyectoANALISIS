@@ -22,7 +22,7 @@ function tendencia(tipo) {
 // Cada mañana: nuevo precio para cada cultivo (con un «golpe» compartido por categoría) y quizá un evento
 function actualizarMercado() {
   const M2 = juego.mercado, golpes = {};
-  Object.keys(CATEGORIAS).forEach((c) => (golpes[c] = (Math.random() * 2 - 1) * 0.04));
+  Object.keys(CATEGORIAS).forEach((c) => (golpes[c] = (azar() * 2 - 1) * 0.04));
   Object.keys(CONFIG.cultivos).forEach((k) => {
     M2.factor[k] = pasoPrecio(M2.factor[k], golpes[CONFIG.cultivos[k].categoria]);
     M2.hist[k].push(+M2.factor[k].toFixed(3)); if (M2.hist[k].length > CONFIG.mercado.dias) M2.hist[k].shift();
@@ -45,14 +45,14 @@ function revisarEventoMercado(esMañana = false) {
   // elegir un evento al azar (solo con categorías o cultivos que ya puedes sembrar)
   const abiertos = Object.keys(CONFIG.cultivos).filter(desbloqueada), catsAbiertas = [...new Set(abiertos.map((k) => CONFIG.cultivos[k].categoria))];
   const posibles = E.lista.filter((e) => e.alcance === "cultivo" || (e.cats ? e.cats.some((c) => catsAbiertas.includes(c)) : true));
-  let r = Math.random() * posibles.reduce((s, e) => s + e.peso, 0), tipo = posibles[0];
+  let r = azar() * posibles.reduce((s, e) => s + e.peso, 0), tipo = posibles[0];
   for (const e of posibles) { r -= e.peso; if (r <= 0) { tipo = e; break; } }
-  const horas = E.duracionHoras[0] + Math.random() * (E.duracionHoras[1] - E.duracionHoras[0]);
+  const horas = E.duracionHoras[0] + azar() * (E.duracionHoras[1] - E.duracionHoras[0]);
   const nuevo = { id: tipo.id, mult: tipo.mult, icono: tipo.icono, vence: juego.hora + horas, cats: [], cultivo: null };
-  if (tipo.alcance === "cultivo") { nuevo.cultivo = abiertos[Math.floor(Math.random() * abiertos.length)]; nuevo.texto = tipo.texto(CONFIG.cultivos[nuevo.cultivo].nombre.toLowerCase()); }
-  else { const opciones = (tipo.cats || catsAbiertas).filter((c) => catsAbiertas.includes(c)); nuevo.cats = tipo.cats && tipo.id !== "exportacion" ? opciones : [opciones[Math.floor(Math.random() * opciones.length)]];
+  if (tipo.alcance === "cultivo") { nuevo.cultivo = abiertos[Math.floor(azar() * abiertos.length)]; nuevo.texto = tipo.texto(CONFIG.cultivos[nuevo.cultivo].nombre.toLowerCase()); }
+  else { const opciones = (tipo.cats || catsAbiertas).filter((c) => catsAbiertas.includes(c)); nuevo.cats = tipo.cats && tipo.id !== "exportacion" ? opciones : [opciones[Math.floor(azar() * opciones.length)]];
     nuevo.texto = tipo.texto(nuevo.cats.map((c) => CATEGORIAS[c].nombre.toLowerCase()).join(" y ")); }
-  juego.evento = nuevo; juego.proxEvento = diaActual() + E.cadaDias[0] + Math.floor(Math.random() * (E.cadaDias[1] - E.cadaDias[0] + 1));
+  juego.evento = nuevo; juego.proxEvento = diaActual() + E.cadaDias[0] + Math.floor(azar() * (E.cadaDias[1] - E.cadaDias[0] + 1));
   registrar(`${nuevo.icono} Evento de mercado: ${nuevo.texto} (dura ${Math.round(horas)} h).`, nuevo.mult > 1 ? "b" : "q");
   aviso(`${nuevo.icono} ${nuevo.texto}`, (nuevo.mult > 1 ? "bien" : "mal") + " grande");
 }

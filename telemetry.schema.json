@@ -41,7 +41,13 @@
         "cosecha_realizada",
         "planta_perdida",
         "riego_aplicado",
-        "error"
+        "error",
+        "plc_prueba",
+        "explicacion_registrada",
+        "experimento_registrado",
+        "comparacion_registrada",
+        "leccion_registrada",
+        "entrega_enviada"
       ]
     },
     "ts": {
@@ -95,13 +101,16 @@
             ],
             "properties": {
               "version": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 20
               },
               "motor": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 60
               },
               "pantalla": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 20
               }
             }
           }
@@ -136,7 +145,8 @@
                 ]
               },
               "duracion_s": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0
               }
             }
           }
@@ -159,7 +169,8 @@
             ],
             "properties": {
               "modulo": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 10
               }
             }
           }
@@ -185,13 +196,17 @@
             ],
             "properties": {
               "modulo": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 10
               },
               "pregunta": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 20
               },
               "respuesta": {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9
               },
               "correcta": {
                 "type": "boolean"
@@ -235,16 +250,34 @@
                 ]
               },
               "esperado": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0
               },
               "unidad": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 10
               },
               "correcto": {
                 "type": "boolean"
               },
               "intento": {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "tipo_error": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  null,
+                  "calculo",
+                  "unidades",
+                  "interpretacion",
+                  "interfaz"
+                ],
+                "description": "v2.6: tipo de error cuando la respuesta no es correcta; los de interfaz no cuentan como intento."
               }
             }
           }
@@ -281,23 +314,33 @@
                   "N",
                   "P",
                   "K",
-                  "cultivo"
+                  "cultivo",
+                  "fertilizante"
                 ]
               },
               "cultivo": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 30
               },
               "ph": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0,
+                "maximum": 14
               },
               "n": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
               },
               "p": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
               },
               "k": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
               },
               "ph_en_rango": {
                 "type": "boolean"
@@ -328,19 +371,24 @@
             ],
             "properties": {
               "paso": {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8
               },
               "piezas": {
                 "type": "array",
                 "items": {
-                  "type": "string"
-                }
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "maxItems": 20
               },
               "orden_correcto": {
                 "type": "boolean"
               },
               "costo": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0
               }
             }
           }
@@ -363,7 +411,8 @@
             ],
             "properties": {
               "pieza": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 40
               }
             }
           }
@@ -391,11 +440,15 @@
               "bloques": {
                 "type": "array",
                 "items": {
-                  "type": "string"
-                }
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "maxItems": 50
               },
               "dias": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30
               },
               "aprobado": {
                 "type": "boolean"
@@ -408,7 +461,38 @@
                   "lamina_mm",
                   "tiempo_en_rango",
                   "tanque_vacio"
-                ]
+                ],
+                "properties": {
+                  "salud": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "agua_L": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "lamina_mm": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "tiempo_en_rango": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "tanque_vacio": {
+                    "type": "boolean"
+                  },
+                  "condensacion_L": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "drenaje_L": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
               }
             }
           }
@@ -436,7 +520,48 @@
               "t_max",
               "t_min",
               "aprobado"
-            ]
+            ],
+            "properties": {
+              "orientacion": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "cubierta": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "ventilacion_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "sombra": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "color": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "justificacion_caracteres": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "t_max": {
+                "type": "number",
+                "minimum": -50,
+                "maximum": 90
+              },
+              "t_min": {
+                "type": "number",
+                "minimum": -50,
+                "maximum": 90
+              },
+              "aprobado": {
+                "type": "boolean"
+              }
+            }
           }
         }
       }
@@ -458,10 +583,13 @@
             ],
             "properties": {
               "maceta": {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
               },
               "cultivo": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 30
               },
               "mutante": {
                 "type": "boolean"
@@ -490,13 +618,18 @@
             ],
             "properties": {
               "maceta": {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
               },
               "cultivo": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 30
               },
               "salud": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
               },
               "destino": {
                 "enum": [
@@ -529,13 +662,17 @@
             ],
             "properties": {
               "maceta": {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
               },
               "cultivo": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 30
               },
               "causa": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 30
               }
             }
           }
@@ -561,13 +698,19 @@
             ],
             "properties": {
               "maceta": {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
               },
               "litros": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0,
+                "maximum": 500
               },
               "lamina_mm": {
-                "type": "number"
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2000
               },
               "metodo": {
                 "enum": [
@@ -598,10 +741,237 @@
             ],
             "properties": {
               "mensaje": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 200
               },
               "origen": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 120
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "plc_prueba"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "paso",
+              "pruebas_ok",
+              "pruebas_total",
+              "aprobado"
+            ],
+            "properties": {
+              "paso": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 5
+              },
+              "pruebas_ok": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20
+              },
+              "pruebas_total": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "aprobado": {
+                "type": "boolean"
+              },
+              "peldanos": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "explicacion_registrada"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "criterio",
+              "caracteres"
+            ],
+            "properties": {
+              "criterio": {
+                "type": "string",
+                "maxLength": 10
+              },
+              "clave": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "caracteres": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "experimento_registrado"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "fase",
+              "numero",
+              "con_hipotesis",
+              "aprobado"
+            ],
+            "properties": {
+              "fase": {
+                "enum": [
+                  "T",
+                  "A"
+                ]
+              },
+              "numero": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "con_hipotesis": {
+                "type": "boolean"
+              },
+              "aprobado": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "comparacion_registrada"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "fase",
+              "caracteres"
+            ],
+            "properties": {
+              "fase": {
+                "enum": [
+                  "T",
+                  "A"
+                ]
+              },
+              "caracteres": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "leccion_registrada"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "origen"
+            ],
+            "properties": {
+              "origen": {
+                "enum": [
+                  "manual",
+                  "exp",
+                  "bit"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "entrega_enviada"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "datos": {
+            "required": [
+              "fase",
+              "version",
+              "hash",
+              "confirmada"
+            ],
+            "properties": {
+              "fase": {
+                "enum": [
+                  "M",
+                  "S",
+                  "E",
+                  "T",
+                  "A",
+                  "avance"
+                ]
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "hash": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "confirmada": {
+                "type": "boolean"
               }
             }
           }

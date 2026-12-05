@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión · Plataforma STEAM</title>
+<style>
+  /* Página de inicio de sesión del SERVIDOR DE REFERENCIA (solo desarrollo). La plataforma real usa su propio login. */
+  :root { color-scheme: light dark; --bg: light-dark(#F4F6F1, #141A14); --ink: light-dark(#22301C, #E6EDE2); --card: light-dark(#FFFFFF, #1D251C); --line: light-dark(#D8DDD2, #33402F); --acc: #2F7D4A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; padding: 16px; }
+  form { width: min(380px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 12px; }
+  h1 { margin: 0; font-size: 22px; } label { display: grid; gap: 4px; font-size: 14px; }
+  input { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: inherit; min-height: 44px; }
+  button { font: inherit; font-weight: 700; min-height: 44px; border: 0; border-radius: 10px; background: var(--acc); color: #fff; cursor: pointer; }
+  p { margin: 0; font-size: 13px; opacity: .8; } .error { color: #C8261C; opacity: 1; }
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>Plataforma STEAM</h1>
+  <p>Servidor de referencia para probar el Invernadero Tycoon (solo desarrollo).</p>
+  <label>Usuario<input id="u" autocomplete="username" required></label>
+  <label>Clave<input id="c" type="password" autocomplete="current-password" required></label>
+  <button>Entrar</button>
+  <p id="m" role="status"></p>
+</form>
+<script>
+{
+  const f = document.getElementById("f"), m = document.getElementById("m");
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault(); m.textContent = "Entrando…"; m.className = "";
+    try {
+      const r = await fetch("/api/login", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ usuario: document.getElementById("u").value, clave: document.getElementById("c").value }) });
+      if (!r.ok) { m.textContent = "Usuario o clave incorrectos."; m.className = "error"; return; }
+      const volver = new URLSearchParams(location.search).get("volver") || "/";
+      location.href = volver.startsWith("/") && !volver.startsWith("//") ? volver : "/";     // solo rutas del mismo sitio
+    } catch (x) { m.textContent = "No hay conexión con el servidor."; m.className = "error"; }
+  });
+}
+</script>
+</body>
+</html>

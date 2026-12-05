@@ -3,7 +3,10 @@
    bioclimático (fase A) antes de usarlos en el invernadero del juego. Usa las mismas ecuaciones que
    js/fisica.js (balance de calor, Priestley-Taylor, condensación, riego por caudal, pH y N-P-K) en un
    modelo pequeño que se puede correr varios días en milisegundos.
-   Incluye la programación por bloques (INV.bloques): editor, ejecución y traducción a código Arduino. */
+   Incluye la programación por bloques (INV.bloques): editor, ejecución y traducción a código Arduino.
+   v2.5: las ecuaciones físicas vienen de FIS_COMUN (js/fisica.js) y la bomba con su protección es INV.riego,
+   la MISMA que usa el juego. Las diferencias que se dejaron a propósito (tamaño, maceta, caudal, suelo, clima)
+   están explicadas en el README («Coherencia entre la maqueta y el juego») y se comprueban en js/pruebas.js. */
 "use strict";
 window.INV = window.INV || {};
 INV.clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -12,13 +15,8 @@ INV.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt
 (function (INV) {
   const clamp = INV.clamp;
 
-  /* ---- constantes físicas ---- */
-  const LAMBDA = 2.45e6;                    // J/kg · calor latente de vaporización (FAO-56)
-  const GAMMA = 0.066;                      // kPa/°C · constante psicrométrica a nivel del mar (FAO-56)
-  const RHO_CP = 1200;                      // J/(m³·K) · capacidad calorífica del aire
-  const es = (T) => 0.6108 * Math.exp(17.27 * T / (T + 237.3));          // kPa · presión de vapor de saturación (FAO-56 ec. 11)
-  const pendiente = (T) => 4098 * es(T) / Math.pow(T + 237.3, 2);        // kPa/°C · pendiente de la curva (FAO-56 ec. 13)
-  const vaporSat = (T) => 2165 * es(T) / (T + 273.15);                   // g/m³ · vapor máximo que cabe en el aire
+  /* ---- constantes y ecuaciones: v2.5 · las MISMAS del juego (FIS_COMUN, en js/fisica.js) ---- */
+  const { LAMBDA, RHO_CP, vaporSat } = FIS_COMUN;
 
   /* ---- el invernadero de la maqueta ---- */
   const GEOM = {
@@ -71,8 +69,8 @@ INV.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt
       W: AGUA_UTIL * (op.humedadInicial ?? 0.6),        // mm de agua aprovechable (empieza al 60 % si no se indica)
       tanque: GEOM.tanqueL, ph: suelo.ph, N: suelo.N, P: suelo.P, K: suelo.K,
       Tin: 0, rhoV: 0, HRin: 60, crecimiento: 0.25, salud: 90,
-      bomba: false, bombaActiva: false, pulsoSeg: 0, ventana: 0, manta: false, minBomba: 0,
-      totales: { riegoL: 0, etL: 0, condL: 0, drenL: 0, minEnRango: 0, minutos: 0, tanqueVacio: false, tMax: -99, tMin: 99 }
+      bomba: false, bombaActiva: false, pulsoSeg: 0, ventana: 0, manta: false, minBomba: 0, espera: 0, fallas: 0, bloqueado: false,
+      totales: { riegoL: 0, etL: 0, condL: 0, drenL: 0, minEnRango: 0, minutos: 0, tanqueVacio: false, tMax: -99, tMin: 99, minBombaMax: 0, bloqueos: 0 }
     };
     const ext = climaExterior(s.hora, clima);
     s.Tin = ext.T + 2; s.rhoV = vaporSat(s.Tin) * 0.6;
@@ -88,11 +86,12 @@ INV.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt
   function factorPh(ph, cultivo) { const [a, b] = CULTIVOS[cultivo].ph; if (ph >= a && ph <= b) return 1; return clamp(1 - (ph < a ? a - ph : ph - b) * 0.35, 0.3, 1); }
   function factorNutrientes(s) {   // ley del mínimo: manda el nutriente más escaso
     const C = CULTIVOS[s.cultivo];
-    const f = (v, [a, b]) => v < a ? clamp(v / a, 0.1, 1) : v > b * 1.4 ? 0.8 : 1;
+    // v2.5: la escasez responde igual que en el juego (sin un nutriente no hay crecimiento: antes quedaba un mínimo de 0.1)
+    const f = (v, [a, b]) => v < a ? FIS_COMUN.respuestaNutriente(v / a) : v > b * 1.4 ? 0.8 : 1;
     return Math.min(f(s.N, C.N), f(s.P, C.P), f(s.K, C.K));
   }
   // Coeficiente de estrés hídrico Ks (FAO-56 ec. 84, con p = 0.5)
-  const Ks = (W) => W >= AGUA_UTIL * 0.5 ? 1 : clamp(W / (AGUA_UTIL * 0.5), 0, 1);
+  const Ks = (W) => FIS_COMUN.ks(W / AGUA_UTIL);                       // la misma función que el juego
 
   /* ---- un paso de simulación (dtMin minutos) ---- */
   function paso(s, dtMin = 1) {
@@ -102,24 +101,18 @@ INV.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt
     const orient = D.orientacion === "este-oeste" ? 1 : 0.94;
     const Gin = ext.G * cub.tau * (1 - D.sombra) * orient;            // W/m² bajo la cubierta
     // --- evapotranspiración (Priestley-Taylor) en mm/h ---
-    const Rn = 0.7 * Gin;                                              // radiación neta aproximada
-    const ETpt = Gin > 0 ? 1.26 * pendiente(s.Tin) / (pendiente(s.Tin) + GAMMA) * Rn * 3600 / LAMBDA : 0.015;
+    const ETpt = Gin > 0 ? FIS_COMUN.etPriestleyTaylor(Gin, s.Tin) : FIS_COMUN.ET_NOCHE;   // misma ecuación que el juego
     const Kc = 0.6 + 0.45 * s.crecimiento;                             // coeficiente de cultivo: crece con la planta
     const ET = ETpt * Kc * Ks(s.W);                                     // mm/h reales
-    const etMm = ET * dtMin / 60;
-    s.W = Math.max(0, s.W - etMm); s.totales.etL += etMm * s.areaSuelo;
+    const etMm = Math.min(s.W, ET * dtMin / 60);                       // no se evapora más agua de la que hay
+    s.W -= etMm; s.totales.etL += etMm * s.areaSuelo;
     // --- riego por caudal: litros = caudal × tiempo; lámina = litros ÷ área ---
     //     «pulsoSeg» = riego por tiempo (bloque «regar N litros»); «bomba» = encendida hasta que la apaguen
-    let segBomba = 0;
-    if (s.pulsoSeg > 0) { segBomba = Math.min(dt, s.pulsoSeg); s.pulsoSeg -= segBomba; }
-    else if (s.bomba) segBomba = dt;
-    s.bombaActiva = segBomba > 0;
-    if (segBomba) {
-      s.minBomba += segBomba / 60;
-      if (s.tanque <= 0.001) s.totales.tanqueVacio = true;
-      const L = Math.min(s.tanque, s.caudal * segBomba / 3600);
-      s.tanque -= L; s.W += L / s.areaSuelo; s.totales.riegoL += L;
-    } else s.minBomba = 0;
+    //     v2.5: la bomba avanza con INV.riego.avanzar(), la MISMA función que usa el juego
+    if (s.pulsoSeg > 0 || s.bomba) { if (s.tanque <= 0.001) s.totales.tanqueVacio = true; }
+    const L = INV.riego.avanzar(s, dt, s.caudal, s.tanque);
+    if (L > 0) { s.tanque -= L; s.W += L / s.areaSuelo; s.totales.riegoL += L; }
+    s.totales.minBombaMax = Math.max(s.totales.minBombaMax || 0, s.minBomba);
     // --- drenaje: lo que pasa de capacidad de campo se escurre y arrastra nutrientes ---
     if (s.W > AGUA_UTIL) {
       const exceso = (s.W - AGUA_UTIL) * Math.min(1, dtMin / 25) + Math.max(0, s.W - AGUA_MAX);
@@ -200,8 +193,40 @@ INV.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt
     return { ph: en(suelo.ph, C.ph), N: en(suelo.N, C.N), P: en(suelo.P, C.P), K: en(suelo.K, C.K), get npk() { return this.N && this.P && this.K; } };
   }
 
-  INV.sim = { crear, paso, correr, climaExterior, humedadSuelo, lecturaA0, esDeDia, ENMIENDAS, evaluarSuelo, factorNutrientes, factorPh,
+  INV.sim = { crear, paso, correr, climaExterior, humedadSuelo, lecturaA0, esDeDia, ENMIENDAS, evaluarSuelo, factorNutrientes, factorPh, Ks,
     GEOM, CUBIERTAS, CULTIVOS, CLIMA_BASE, AGUA_UTIL };
+})(window.INV);
+
+/* ==========================================================================
+   v2.5 · INV.riego: la bomba y su PROTECCIÓN, iguales en la maqueta y en el juego.
+   - avanzar(e, dtSeg, caudalLh, tanqueL): mueve la bomba dtSeg segundos a su caudal y devuelve los litros que salieron.
+     Lleva la cuenta de los minutos seguidos que lleva encendida (minBomba) y del tiempo de espera tras una falla.
+   - falla(e): la bomba pasó del tiempo máximo → se apaga. POLÍTICA DE RECUPERACIÓN EXPLÍCITA:
+       1.ª y 2.ª falla seguidas: espera ESPERA_MIN minutos antes de volver a intentar (por si el agua tardaba en llegar);
+       3.ª falla seguida: BLOQUEO hasta que una persona revise (sensor, tanque, manguera) y rearme el riego.
+     Antes, tras apagar por tiempo podía volver a encender en el siguiente ciclo si el sensor seguía marcando seco.
+   - Un riego que termina bien (la regla «apagar» o un pulso completo) reinicia la cuenta de fallas.
+   ========================================================================== */
+(function (INV) {
+  const ESPERA_MIN = 30, MAX_FALLAS = 3;
+  const bloqueado = (e) => !!e.bloqueado || (e.espera || 0) > 0;
+  function falla(e) {
+    e.bomba = false; e.pulsoSeg = 0; e.minBomba = 0; e.fallas = (e.fallas || 0) + 1;
+    if (e.totales) e.totales.bloqueos = (e.totales.bloqueos || 0) + 1;
+    if (e.fallas >= MAX_FALLAS) e.bloqueado = true; else e.espera = ESPERA_MIN;
+  }
+  function avanzar(e, dtSeg, caudalLh, tanqueL) {
+    if (e.espera > 0) e.espera = Math.max(0, e.espera - dtSeg / 60);
+    let seg = 0;
+    if (e.pulsoSeg > 0) { seg = Math.min(dtSeg, e.pulsoSeg); e.pulsoSeg -= seg; if (e.pulsoSeg <= 1e-9) { e.pulsoSeg = 0; e.fallas = 0; } }   // pulso completo = riego bien terminado
+    else if (e.bomba) seg = dtSeg;
+    e.bombaActiva = seg > 0;
+    if (!seg) { e.minBomba = 0; return 0; }
+    e.minBomba = (e.minBomba || 0) + seg / 60;
+    return Math.max(0, Math.min(tanqueL, caudalLh * seg / 3600));
+  }
+  const rearmar = (e) => { e.bloqueado = false; e.fallas = 0; e.espera = 0; };
+  INV.riego = { avanzar, falla, bloqueado, rearmar, ESPERA_MIN, MAX_FALLAS };
 })(window.INV);
 
 /* ---- programación por bloques (INV.bloques) ---- */
@@ -210,14 +235,15 @@ INV.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt
   // Tipos de bloque. «texto» usa {x}, {l}… para los números editables; «evaluar» es la regla.
   const TIPOS = {
     encender:   { color: "T", texto: "SI humedad del suelo < {x} % → ENCENDER bomba", params: { x: { def: 40, min: 5, max: 95, paso: 1, u: "%" } },
-                  evaluar: (s, p) => { if (H(s) < p.x) s.bomba = true; }, arduino: (p) => `if (humedad < ${p.x}) bombaON();` },
+                  evaluar: (s, p) => { if (H(s) < p.x && !INV.riego.bloqueado(s)) s.bomba = true; }, arduino: (p) => `if (humedad < ${p.x} && !riegoBloqueado()) bombaON();` },
     apagar:     { color: "T", texto: "SI humedad del suelo ≥ {x} % → APAGAR bomba", params: { x: { def: 60, min: 5, max: 100, paso: 1, u: "%" } },
-                  evaluar: (s, p) => { if (H(s) >= p.x) s.bomba = false; }, arduino: (p) => `if (humedad >= ${p.x}) bombaOFF();` },
+                  evaluar: (s, p) => { if (H(s) >= p.x) { if (s.bomba) s.fallas = 0; s.bomba = false; } }, arduino: (p) => `if (humedad >= ${p.x}) { bombaOFF(); fallas = 0; }   // riego terminado bien` },
     regar:      { color: "M", texto: "SI humedad del suelo < {x} % → REGAR {l} L por caudal", params: { x: { def: 45, min: 5, max: 95, paso: 1, u: "%" }, l: { def: 0.2, min: 0.05, max: 2, paso: 0.05, u: "L" } },
-                  evaluar: (s, p) => { if (H(s) < p.x && !(s.pulsoSeg > 0)) s.pulsoSeg = p.l / s.caudal * 3600; },
-                  arduino: (p, cfg) => `if (humedad < ${p.x}) regarLitros(${p.l});   // ${Math.round(p.l / cfg.caudal * 3600)} s a ${cfg.caudal} L/h` },
+                  evaluar: (s, p) => { if (H(s) < p.x && !(s.pulsoSeg > 0) && !INV.riego.bloqueado(s)) s.pulsoSeg = p.l / s.caudal * 3600; },
+                  arduino: (p, cfg) => `if (humedad < ${p.x} && !riegoBloqueado()) regarLitros(${p.l});   // ${Math.round(p.l / cfg.caudal * 3600)} s a ${cfg.caudal} L/h` },
     maximo:     { color: "E", texto: "SI la bomba lleva más de {m} min → APAGAR (seguridad)", params: { m: { def: 2, min: 0.5, max: 30, paso: 0.5, u: "min" } },
-                  evaluar: (s, p) => { if (s.minBomba > p.m) { s.bomba = false; s.pulsoSeg = 0; } }, arduino: (p) => `if (millis() - inicioRiego > ${Math.round(p.m * 60000)}UL) bombaOFF();` },
+                  evaluar: (s, p) => { if (s.minBomba > p.m) INV.riego.falla(s); },
+                  arduino: (p) => `if (bombaEncendida && millis() - inicioRiego > ${Math.round(p.m * 60000)}UL) fallaRiego();   // apaga y bloquea (ver protección)` },
     tanque:     { color: "E", texto: "SI el tanque tiene menos de {l} L → APAGAR bomba", params: { l: { def: 0.3, min: 0, max: 3, paso: 0.1, u: "L" } },
                   evaluar: (s, p) => { if (s.tanque < p.l) { s.bomba = false; s.pulsoSeg = 0; } }, arduino: (p) => `if (litrosTanque() < ${p.l}) bombaOFF();   // sensor de nivel` },
     abrir:      { color: "S", texto: "SI temperatura > {t} °C → ABRIR ventana", params: { t: { def: 28, min: 10, max: 40, paso: 1, u: "°C" } },
@@ -235,11 +261,18 @@ INV.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt
     return (s) => programa.forEach((b) => TIPOS[b.tipo].evaluar(s, b.p));
   }
 
-  // Traducción a código Arduino (la misma lógica que los bloques)
+  // Traducción a código Arduino (la misma lógica que los bloques, incluida la protección con bloqueo)
   function aArduino(programa, cfg) {
     const reglas = programa.map((b) => "  " + TIPOS[b.tipo].arduino(b.p, cfg)).join("\n") || "  // (programa vacío: agrega bloques)";
+    const R = INV.riego;
     return `// Programa generado desde los bloques · bomba de ${cfg.caudal} L/h
+// Protección: si la bomba pasa del tiempo máximo, se apaga y espera ${R.ESPERA_MIN} min antes de volver a intentar.
+// Después de ${R.MAX_FALLAS} fallas seguidas queda BLOQUEADA hasta que alguien revise y presione el botón de rearme.
+int fallas = 0; bool bloqueado = false; unsigned long finEspera = 0;
+bool riegoBloqueado() { return bloqueado || (long)(millis() - finEspera) < 0; }   // resta segura aunque millis() se reinicie
+void fallaRiego() { bombaOFF(); fallas++; if (fallas >= ${R.MAX_FALLAS}) bloqueado = true; else finEspera = millis() + ${R.ESPERA_MIN}UL * 60000UL; }
 void loop() {
+  if (digitalRead(PIN_REARME) == LOW) { bloqueado = false; fallas = 0; finEspera = 0; }   // botón de rearme
   // 1. LEER
   int lectura = analogRead(A0);
   int humedad = map(lectura, 520, 260, 0, 100);   // regla de tres
@@ -273,7 +306,9 @@ ${reglas}
     caja.addEventListener("change", (e) => {
       const inp = e.target.closest("input[data-i]"); if (!inp) return;
       const b = programa[+inp.dataset.i], d = TIPOS[b.tipo].params[inp.dataset.k];
-      const v = INV.clamp(parseFloat(inp.value) || d.def, d.min, d.max); b.p[inp.dataset.k] = v; inp.value = v; alCambiar();
+      // v2.4: el cero es un valor válido (por ejemplo, «tanque con menos de 0 L»); solo un valor vacío o no numérico usa el predeterminado
+      const n = parseFloat(String(inp.value).replace(",", "."));
+      const v = INV.clamp(Number.isFinite(n) ? n : d.def, d.min, d.max); b.p[inp.dataset.k] = v; inp.value = v; alCambiar();
     });
     pintar();
     return { pintar };
